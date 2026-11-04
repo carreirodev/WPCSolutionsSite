@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — ScreenGauge</title>
+    <meta
+      name="description"
+      content="Privacy Policy for ScreenGauge, the screen ruler for Windows 11. ScreenGauge collects nothing."
+    />
+    <link rel="canonical" href="https://wpcsolutions.com.br/screengauge/privacy/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="WPC Solutions" />
+    <meta property="og:title" content="Privacy Policy — ScreenGauge" />
+    <meta
+      property="og:description"
+      content="Privacy Policy for ScreenGauge, the screen ruler for Windows 11. ScreenGauge collects nothing."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://wpcsolutions.com.br/screengauge/privacy/" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <!-- The legal pages' shared look, kept with Aperture Studio's policy, the first of them. -->
+    <link rel="stylesheet" href="../../aperture-studio/legal.css" />
+    <link rel="icon" type="image/png" href="../assets/screengauge-icon.png" />
+  </head>
+  <body class="legal-document">
+    <header class="site-header">
+      <nav class="navbar" aria-label="Main navigation">
+        <div class="navbar-inner">
+        <a href="../../index.html" class="nav-logo">
+          <img class="logo-light" src="../../assets/WPChorizDark.webp" alt="WPC Solutions" width="190" height="68" />
+          <img class="logo-dark" src="../../assets/WPChorizWhite.webp" alt="" width="190" height="68" />
+        </a>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-label="Open menu"
+          aria-controls="navLinks"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="../../index.html#services">Services</a></li>
+          <li><a href="../../index.html#about">About</a></li>
+          <li><a href="../../portfolio/index.html">Portfolio</a></li>
+          <li><a href="../../index.html#contact" class="nav-cta">Contact us</a></li>
+        </ul>
+        </div>
+      </nav>
+      <div class="nav-overlay" id="navOverlay"></div>
+    </header>
+
+    <main class="legal-page">
+      <a href="https://github.com/carreirodev/screengauge" class="legal-back" target="_blank" rel="noopener noreferrer">&larr; ScreenGauge on GitHub</a>
+
+      <header class="legal-header">
+        <h1>Privacy Policy — ScreenGauge</h1>
+        <div class="legal-meta">
+          <p><strong>Last updated:</strong> November 4, 2026</p>
+          <p><strong>Application:</strong> ScreenGauge</p>
+          <p><strong>Platform:</strong> Windows 11 (x64)</p>
+          <p><strong>Publisher:</strong> WPC Solutions</p>
+        </div>
+      </header>
+
+      <article class="legal-content">
+        <h2>1. Introduction</h2>
+        <p>
+          This Privacy Policy explains how <strong>ScreenGauge</strong> ("the app", "we", "us") handles information
+          when you use it on Windows.
+        </p>
+        <p>
+          ScreenGauge is a free, open-source screen ruler: it measures, inspects and captures what is on your
+          screen. It works <strong>entirely on your computer</strong>. It has no account and no server of its own, and
+          its source code is public at
+          <a href="https://github.com/carreirodev/screengauge" target="_blank" rel="noopener noreferrer">github.com/carreirodev/screengauge</a>.
+        </p>
+        <p>
+          ScreenGauge comes in two copies: the <strong>Store copy</strong>, installed from the Microsoft Store, and the
+          <strong>installer copy</strong>, installed with the installer from the project's GitHub releases. This policy
+          covers both, and says where they differ.
+        </p>
+
+        <hr />
+
+        <h2>2. Summary</h2>
+        <ul>
+          <li>ScreenGauge <strong>collects nothing</strong>: no personal data, no usage statistics, no telemetry, no crash reports, no advertising identifiers.</li>
+          <li>It has <strong>no account</strong> and no sign-in.</li>
+          <li>Images of your screen <strong>stay in memory</strong> and are discarded when you close the tools. The only images that leave the app are the Snips you take, to the clipboard or the folder you choose.</li>
+          <li>It goes to the internet <strong>only when you click "Check for updates"</strong> in the installer copy, to ask GitHub for the latest version. Nothing is sent about you; GitHub sees your IP address, as with any website you visit.</li>
+          <li>"Project page" and "Download" only open your web browser.</li>
+        </ul>
+
+        <hr />
+
+        <h2>3. What stays on your computer</h2>
+
+        <h3>Images of your screen</h3>
+        <p>
+          When you open the tools, ScreenGauge takes one image of every monitor, the <strong>frozen screen</strong>, and
+          measures that image. The frozen screen is kept <strong>only in memory</strong>, is never written to disk and
+          never sent anywhere, and is discarded when the tools close.
+        </p>
+        <p>
+          A <strong>Snip</strong> is an image you capture on purpose. ScreenGauge puts it where your settings say:
+          the clipboard, a PNG file in the folder you chose, or both. Measurements and colors you click are copied to
+          the clipboard as text. What you do with them afterwards is up to you.
+        </p>
+
+        <h3>Settings</h3>
+        <p>
+          ScreenGauge keeps your options in a settings file, <code>settings.ini</code>: the global shortcut, Start with
+          Windows, the theme, the tolerance, the color format, where Snips go and the folder you chose for them. It
+          also remembers, without showing it in Settings, the last tool and mode you used, the magnification, the
+          toolbar's place, the last folder you saved a Snip to, and whether it already told you that ScreenGauge is
+          installed twice.
+        </p>
+        <ul>
+          <li><strong>Store copy:</strong> in the app's own package folder, which Windows deletes when you uninstall the app.</li>
+          <li><strong>Installer copy:</strong> in <code>%LOCALAPPDATA%\ScreenGauge</code>, with the small icons its Windows notifications show. The uninstaller deletes them.</li>
+        </ul>
+
+        <h3>Windows settings</h3>
+        <ul>
+          <li><strong>Start with Windows</strong>, when you turn it on, registers ScreenGauge with Windows to start when you sign in.</li>
+          <li>To show <strong>Windows notifications</strong> (for example, when the screen couldn't be captured), the installer copy registers itself with Windows under your user. Windows keeps those notifications in its notification center until you clear them.</li>
+        </ul>
+        <p>
+          In the Store copy, Windows manages these through the app's package and removes them with it. In the installer
+          copy, the uninstaller deletes them.
+        </p>
+
+        <h3>No log file</h3>
+        <p>
+          ScreenGauge writes no log file. When something fails, it reports the failure to Windows' debugger output,
+          which only a debugging tool running on your computer can read, and which nothing keeps.
+        </p>
+
+        <hr />
+
+        <h2>4. Internet connection</h2>
+        <p>ScreenGauge works offline. It never connects to the internet on its own, never in the background, and never on a schedule.</p>
+
+        <h3>"Check for updates" in the installer copy</h3>
+        <p>
+          When you click <strong>Check for updates</strong> at the bottom of Settings, ScreenGauge makes one HTTPS
+          request to GitHub's API (<code>api.github.com</code>) for the latest release of ScreenGauge, and compares
+          its version with yours. The request identifies the program as <code>ScreenGauge</code> with its version
+          number, and carries nothing about you or your computer. Like any website, GitHub sees the IP address the
+          request comes from. GitHub handles that under the
+          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub General Privacy Statement</a>.
+        </p>
+        <p>
+          If a newer version is out, <strong>Download</strong> opens the release's page in your web browser.
+          ScreenGauge never downloads or installs anything itself.
+        </p>
+
+        <h3>"Check for updates" in the Store copy</h3>
+        <p>
+          In the Store copy, <strong>Check for updates</strong> opens ScreenGauge's page in the Microsoft Store app,
+          which keeps the app up to date. ScreenGauge itself doesn't connect to the internet.
+        </p>
+
+        <h3>"Project page"</h3>
+        <p>
+          <strong>Project page</strong> opens ScreenGauge's page on GitHub in your web browser. From then on, it is
+          your browser visiting GitHub, not ScreenGauge.
+        </p>
+
+        <hr />
+
+        <h2>5. Third-party services</h2>
+
+        <h3>Microsoft Store</h3>
+        <p>
+          If you install the Store copy, Microsoft handles its distribution, installation and updates under the
+          <a href="https://www.microsoft.com/en-us/privacy/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft Privacy Statement</a>.
+          Through Partner Center, Microsoft gives us reports such as install counts and, from computers whose Windows
+          diagnostic data settings allow it, reports of crashes and hangs. Windows collects that data, not ScreenGauge,
+          and the reports don't identify you.
+        </p>
+
+        <h3>GitHub</h3>
+        <p>
+          The installer copy is downloaded from GitHub, which tells us how many times each installer was downloaded,
+          not by whom. Downloads, and the "Check for updates" request in section 4, are governed by the
+          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub General Privacy Statement</a>.
+        </p>
+
+        <hr />
+
+        <h2>6. Children</h2>
+        <p>
+          ScreenGauge collects no personal data from anyone, children included.
+        </p>
+
+        <hr />
+
+        <h2>7. Your choices and control</h2>
+        <ul>
+          <li><strong>Turn off Start with Windows</strong> in ScreenGauge's Settings, or in Windows under Settings &gt; Apps &gt; Startup.</li>
+          <li><strong>Delete your Snips</strong> like any other file; ScreenGauge keeps no copy.</li>
+          <li><strong>Uninstall</strong> ScreenGauge from Windows' Settings &gt; Apps &gt; Installed apps. This deletes its settings and what it registered with Windows. Snips you saved stay where you saved them.</li>
+        </ul>
+
+        <hr />
+
+        <h2>8. Changes to this policy</h2>
+        <p>
+          We may update this Privacy Policy when the app changes. When we do, we will change the "Last updated" date
+          at the top.
+        </p>
+
+        <hr />
+
+        <h2>9. Contact</h2>
+        <p>If you have questions about this Privacy Policy, contact us:</p>
+        <p>
+          <strong>Email:</strong> contact@wpcsolutions.com.br<br />
+          <strong>Support:</strong>
+          <a href="https://github.com/carreirodev/screengauge/issues" target="_blank" rel="noopener noreferrer">ScreenGauge's issues on GitHub</a>
+        </p>
+
+        <p><em>ScreenGauge is a product of WPC Solutions.</em></p>
+      </article>
+    </main>
+
+    <footer class="footer legal-footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-logo">
+              <img class="logo-light" src="../../assets/WPChorizDark.webp" alt="WPC Solutions" />
+              <img class="logo-dark" src="../../assets/WPChorizWhite.webp" alt="" />
+            </div>
+            <p>Developing the future, one line of code at a time.</p>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <ul>
+              <li><a href="../../index.html#about">About us</a></li>
+              <li><a href="../../index.html#services">Services</a></li>
+              <li><a href="../../portfolio/index.html">Portfolio</a></li>
+              <li><a href="../../index.html#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Products</h4>
+            <ul>
+              <li><a href="../../aperture-studio/index.html">Aperture Studio AI</a></li>
+              <li><a href="../../finalrenamer/index.html">Final Renamer</a></li>
+              <li><a href="../../ShortcutMapperStudio/index.html">Shortcut Remapper Studio</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="https://github.com/carreirodev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><a href="mailto:contact@wpcsolutions.com.br">Email</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 WPC Solutions. All rights reserved.</span>
+          <span>ScreenGauge</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../../main.js"></script>
+  </body>
+</html>
