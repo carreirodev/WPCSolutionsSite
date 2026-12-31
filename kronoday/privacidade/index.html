@@ -130,10 +130,11 @@
         <h2>4. O que fica no seu computador</h2>
         <p>O KronoDay guarda seus arquivos na pasta <code>%LOCALAPPDATA%\KronoDay</code>:</p>
         <ul>
-        <li><strong><code>contas.dat</code></strong>: o e-mail das contas conectadas, a autorização de acesso que o Google emite para cada uma, a configuração de acesso ao Google que você escolheu ao conectar, qual é a conta principal, quais agendas ficam visíveis, se as tarefas aparecem, a última visão usada e se você concordou com o aviso sobre o uso dos dados. O arquivo é criptografado pelo Windows e só abre com o seu usuário. Se ele não puder ser lido, o aplicativo mantém uma cópia com o final <code>.ilegivel</code> e começa do zero.</li>
-        <li><strong><code>tarefas.dat</code></strong>: as tarefas que você cria, com título, dia, hora (se você colocar), notas e o dia em que foram concluídas. O arquivo é criptografado pelo Windows e só abre com o seu usuário. Se ele não puder ser lido, o aplicativo avisa e mantém uma cópia com o final <code>.ilegivel</code>.</li>
+        <li><strong><code>contas.dat</code></strong>: o e-mail das contas conectadas, a autorização de acesso que o Google emite para cada uma, a configuração de acesso ao Google que você escolheu ao conectar, qual é a conta principal, quais agendas ficam visíveis, se as tarefas aparecem, a última visão usada e se você concordou com o aviso sobre o uso dos dados. O arquivo é criptografado pelo Windows e só abre com o seu usuário.</li>
+        <li><strong><code>tarefas.dat</code></strong>: as tarefas que você cria, com título, dia, hora (se você colocar), notas e o dia em que foram concluídas. O arquivo é criptografado pelo Windows e só abre com o seu usuário.</li>
         <li><strong><code>erro.log</code></strong>: detalhes técnicos da última falha inesperada do aplicativo. Não é criptografado e não é enviado a ninguém.</li>
         </ul>
+        <p>Se <code>contas.dat</code> ou <code>tarefas.dat</code> não puder ser lido, o aplicativo começa um arquivo novo e guarda ao lado uma cópia do antigo, como estava, com a data e a hora no nome: por exemplo, <code>tarefas.dat.ilegivel-20270115-093000</code>. Cada falha gera uma cópia. No caso das tarefas, ele também avisa.</p>
         <p>As tarefas <strong>não vão para o Google nem para nenhum outro lugar</strong> e não pertencem a nenhuma conta: você pode usá-las sem conectar nenhuma. Elas não têm cópia de segurança: se o arquivo se perder, não há como recuperá-las.</p>
         <p>Na versão atual, agendas e eventos, inclusive os detalhes listados na seção 2, ficam <strong>apenas na memória</strong> enquanto o aplicativo está aberto e somem quando você o fecha.</p>
         <p>O que você copia vai para a área de transferência do Windows, como em qualquer programa, e pode ficar no histórico dela se você tiver ligado esse recurso.</p>
@@ -159,7 +160,8 @@
         <li><strong>Uma tarefa:</strong> exclua a tarefa no KronoDay. Ela sai do arquivo <code>tarefas.dat</code> na hora, e você tem até 15 segundos para desfazer.</li>
         <li><strong>Tudo:</strong> desconecte as contas, feche o aplicativo e apague a pasta <code>%LOCALAPPDATA%\KronoDay</code>. Isso apaga também todas as suas tarefas, sem volta.</li>
         </ul>
-        <p>O que está nessa pasta, inclusive as cópias com o final <code>.ilegivel</code>, permanece no computador até você apagar. Não temos cópia de nada disso.</p>
+        <p>As cópias de arquivos que não puderam ser lidos (seção 4) só saem do computador quando você as apaga ou apaga a pasta. Desconectar uma conta não as remove. Uma cópia de <code>contas.dat</code> pode conter um acesso antigo: para anulá-lo, remova o KronoDay também pelo Google.</p>
+        <p>Não temos cópia de nada disso.</p>
         <hr />
 
         <h2>8. Visitas a este site</h2>
