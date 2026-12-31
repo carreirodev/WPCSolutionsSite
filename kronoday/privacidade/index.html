@@ -92,7 +92,8 @@
         <li>a lista de convidados, usada para saber a sua resposta ao convite e mostrada quando você abre o evento para editar.</li>
         </ul>
         <p>A permissão <code>calendar.events</code> inclui <strong>ver e alterar</strong> eventos, e é isso que a tela do Google mostra quando você autoriza. O KronoDay só muda sua agenda depois que você clica em <strong>Salvar</strong>, em <strong>Excluir</strong> ou na resposta a um convite. Nada muda sozinho.</p>
-        <p>Cada mudança vai direto para o Google e aparece para quem tem acesso ao evento. Se ele tem convidados, o Google envia a eles os e-mails de convite, mudança ou cancelamento. O KronoDay avisa antes de você salvar.</p>
+        <p>Cada mudança vai direto para o Google e aparece para quem tem acesso ao evento. Se ele tem convidados, o Google envia a eles os e-mails de convite, mudança ou cancelamento. O KronoDay avisa antes de você salvar e, antes de excluir, diz quantos convidados vão receber o cancelamento.</p>
+        <p>Na primeira abertura, o KronoDay mostra um aviso com o link para esta política e pede o seu acordo. Sem ele, você continua vendo a agenda, mas o aplicativo não cria, altera nem exclui eventos e não responde convites.</p>
         <hr />
 
         <h2>3. Como esses dados são usados</h2>
@@ -109,7 +110,7 @@
         <h2>4. O que fica no seu computador</h2>
         <p>O KronoDay guarda seus arquivos na pasta <code>%LOCALAPPDATA%\KronoDay</code>:</p>
         <ul>
-        <li><strong><code>contas.dat</code></strong>: o e-mail das contas conectadas, a autorização de acesso que o Google emite para cada uma, a configuração de acesso ao Google que você escolheu ao conectar, qual é a conta principal, quais agendas ficam visíveis e a última visão usada. O arquivo é criptografado pelo Windows e só abre com o seu usuário. Se ele não puder ser lido, o aplicativo mantém uma cópia com o final <code>.ilegivel</code> e começa do zero.</li>
+        <li><strong><code>contas.dat</code></strong>: o e-mail das contas conectadas, a autorização de acesso que o Google emite para cada uma, a configuração de acesso ao Google que você escolheu ao conectar, qual é a conta principal, quais agendas ficam visíveis, a última visão usada e se você concordou com o aviso sobre o uso dos dados. O arquivo é criptografado pelo Windows e só abre com o seu usuário. Se ele não puder ser lido, o aplicativo mantém uma cópia com o final <code>.ilegivel</code> e começa do zero.</li>
         <li><strong><code>erro.log</code></strong>: detalhes técnicos da última falha inesperada do aplicativo. Não é criptografado e não é enviado a ninguém.</li>
         </ul>
         <p>Na versão atual, agendas e eventos, inclusive notas e convidados, ficam <strong>apenas na memória</strong> enquanto o aplicativo está aberto e somem quando você o fecha.</p>
