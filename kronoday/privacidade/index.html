@@ -85,40 +85,43 @@
         <li>o e-mail da conta, que o Google usa como identificador da agenda principal.</li>
         </ul>
         <h3>Eventos (<code>calendar.events</code>)</h3>
+        <p>Para montar a agenda e fazer buscas, o KronoDay recebe do Google os eventos e usa:</p>
         <ul>
         <li>título, data, horário, local, situação, repetição e identificadores do evento;</li>
         <li>se é você quem organiza o evento e se pode alterá-lo;</li>
         <li>o link do evento no Google Agenda e o link da reunião por vídeo;</li>
-        <li>as notas do evento, usadas para procurar um link de reunião;</li>
-        <li>os convidados, usados para saber a sua resposta ao convite e contar quem o Google vai avisar.</li>
+        <li>as notas do evento, só para procurar um link de reunião;</li>
+        <li>os convidados, só para saber a sua resposta ao convite e contar quem o Google vai avisar.</li>
         </ul>
-        <p>Quando você abre um evento, para ver ou para editar, o KronoDay mostra os detalhes dele:</p>
+        <p>Junto com eles podem vir outros dados do evento, que o aplicativo descarta sem mostrar nem gravar.</p>
+        <p>Quando você abre um evento, o KronoDay busca e mostra também os detalhes dele:</p>
         <ul>
-        <li>as notas completas;</li>
+        <li>as notas, com os links;</li>
+        <li>os convidados, com nome ou e-mail, a resposta de cada um, o comentário que a pessoa deixou ao responder e se a presença dela é opcional;</li>
         <li>o nome ou o e-mail de quem organiza;</li>
-        <li>os convidados, com nome ou e-mail, a resposta de cada um e o comentário que a pessoa deixou ao responder;</li>
-        <li>as salas reservadas;</li>
+        <li>as salas e os equipamentos reservados;</li>
         <li>o nome e o link dos anexos;</li>
-        <li>os dados da reunião, como link, telefone e senha;</li>
-        <li>a regra de repetição, como “toda terceira terça-feira do mês”.</li>
+        <li>o telefone, o PIN e a senha da reunião;</li>
+        <li>a regra de repetição, como “Todo mês, na terceira terça-feira”.</li>
         </ul>
+        <p>Na edição, as notas e os convidados aparecem para você alterar.</p>
         <p>Links e anexos só abrem quando você clica. Imagens e outros conteúdos externos que estejam nas notas não são carregados.</p>
         <p>A permissão <code>calendar.events</code> inclui <strong>ver e alterar</strong> eventos, e é isso que a tela do Google mostra quando você autoriza. O KronoDay só muda sua agenda depois que você clica em <strong>Criar</strong>, em <strong>Salvar</strong>, em <strong>Excluir</strong> ou na resposta a um convite. Nada muda sozinho.</p>
         <p>Cada mudança vai direto para o Google e aparece para quem tem acesso ao evento. Se ele tem convidados, o Google envia a eles os e-mails de convite, mudança ou cancelamento. O KronoDay avisa antes de você salvar e, antes de excluir, diz quantos convidados vão receber o cancelamento. Quando você responde a um convite, a resposta vai para quem organiza.</p>
         <p>Se a tela diz que um evento reúne convites iguais, a resposta e a exclusão valem para todos eles.</p>
-        <p>Antes da primeira mudança, o KronoDay mostra um aviso com o link para esta política e pede o seu acordo. Se já houver uma conta conectada, o aviso aparece ao abrir o aplicativo, até você concordar. Sem o acordo, você continua vendo a agenda, mas o aplicativo não cria, altera nem exclui eventos e não responde convites.</p>
+        <p>Antes de mostrar os detalhes de um evento ou de fazer a primeira mudança, o KronoDay exibe um aviso com o link para esta política e pede o seu acordo. Se já houver uma conta conectada, o aviso aparece ao abrir o aplicativo, até você concordar. Sem o acordo, você continua vendo os eventos na agenda, mas o aplicativo não mostra esses detalhes, não cria, altera nem exclui eventos e não responde convites.</p>
         <hr />
 
         <h2>3. Como esses dados são usados</h2>
         <p>Só para o que você vê e faz no aplicativo:</p>
         <ul>
         <li>mostrar suas agendas e seus eventos e juntar convites repetidos entre contas;</li>
-        <li>mostrar os detalhes do evento que você abre: notas, convidados, quem organiza, salas, anexos, repetição e dados da reunião;</li>
+        <li>mostrar os detalhes do evento que você abre: notas, convidados, quem organiza, salas e equipamentos, anexos, repetição e dados da reunião;</li>
         <li>abrir um evento para você editar e enviar ao Google o que você preencheu ou mudou;</li>
         <li>criar uma sala do Google Meet, se você pedir;</li>
         <li>informar ao Google o fuso horário do computador ao criar um evento, para o horário ficar certo;</li>
         <li>buscar eventos: o texto da busca vai para o Google, que procura em todas as agendas das contas conectadas, mesmo nas que você escondeu;</li>
-        <li>abrir no navegador a reunião, o evento, um anexo ou um link das notas, quando você clica;</li>
+        <li>abrir a reunião, o evento, um anexo ou um link das notas ou do local, quando você clica;</li>
         <li>copiar o link da reunião ou os e-mails dos convidados, quando você clica no botão de copiar.</li>
         </ul>
         <p>Os dados não são usados para publicidade, para criar perfis nem para treinar modelos de inteligência artificial.</p>
@@ -138,7 +141,7 @@
         <h2>5. Com quem os dados são compartilhados</h2>
         <p>A WPC Solutions não compartilha seus dados com ninguém, porque não os recebe. O KronoDay se conecta apenas aos serviços do Google, por conexão criptografada (HTTPS), para o login e para acessar suas agendas. O que o Google faz com os dados da sua conta segue a <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.</p>
         <p>Quando você muda um evento com convidados, é o Google que avisa essas pessoas por e-mail.</p>
-        <p>Quando você clica para entrar em uma reunião, abrir um evento no Google Agenda, abrir um anexo ou seguir um link das notas, o KronoDay abre o endereço no seu navegador. A partir daí valem as regras do serviço aberto, como Google Drive, Google Meet, Zoom, Microsoft Teams ou Webex.</p>
+        <p>Quando você clica para entrar em uma reunião, abrir um evento no Google Agenda, abrir um anexo ou seguir um link, o KronoDay abre o endereço no seu navegador ou, se for um e-mail, no seu programa de e-mail. A partir daí valem as regras do serviço aberto, como Google Drive, Google Meet, Zoom, Microsoft Teams ou Webex.</p>
         <hr />
 
         <h2>6. Uso Limitado dos dados do Google</h2>
