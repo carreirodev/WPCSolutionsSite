@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KronoDay | Várias contas do Google Agenda na mesma semana</title>
+    <meta
+      name="description"
+      content="KronoDay é uma agenda gratuita para Windows que reúne várias contas do Google Agenda na mesma semana. Os dados vão do Google direto para o seu computador."
+    />
+    <meta name="theme-color" content="#c9282d" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#a01c21" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://wpcsolutions.com.br/kronoday/" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="WPC Solutions" />
+    <meta property="og:title" content="KronoDay: todas as suas agendas numa folha só" />
+    <meta
+      property="og:description"
+      content="Uma agenda gratuita para Windows que reúne várias contas do Google Agenda na mesma semana."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://wpcsolutions.com.br/kronoday/" />
+    <meta property="og:image" content="https://wpcsolutions.com.br/kronoday/assets/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="assets/archivo.woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+    <header class="barra">
+      <nav class="miolo" aria-label="Navegação principal">
+        <a class="marca" href="#topo">
+          <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+            <rect x="6" y="6" width="52" height="52" rx="8" fill="#fff" />
+            <path d="M14 6h36a8 8 0 0 1 8 8v8H6v-8a8 8 0 0 1 8-8z" fill="#5f0d10" />
+            <circle cx="21" cy="14" r="3" fill="#fff" />
+            <circle cx="43" cy="14" r="3" fill="#fff" />
+            <rect x="13" y="29" width="25" height="9" rx="3" fill="#2f55d8" />
+            <rect x="26" y="42" width="25" height="9" rx="3" fill="#8a45c9" />
+          </svg>
+          KronoDay
+        </a>
+        <ul>
+          <li class="so-largo"><a href="#semana">A semana</a></li>
+          <li class="so-largo"><a href="#recursos">O que já faz</a></li>
+          <li class="so-largo"><a href="#dados">Seus dados</a></li>
+          <li><a href="privacidade/">Privacidade</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="conteudo">
+      <section class="capa" id="topo">
+        <div class="miolo">
+          <div class="chamada">
+            <h1>Todas as suas agendas numa folha só.</h1>
+            <p>
+              O KronoDay é uma agenda para Windows que reúne várias contas do Google Agenda na mesma
+              semana: a da empresa, a pessoal e as outras que você tiver.
+            </p>
+            <div class="acoes">
+              <a class="botao cheio" href="#semana">Ver a semana</a>
+              <a class="botao" href="#dados">O que ele acessa</a>
+            </div>
+            <p class="situacao">Gratuito. Em desenvolvimento, ainda sem download público.</p>
+          </div>
+
+          <div class="folhinha" id="folhinha">
+            <div class="cartao" aria-hidden="true"></div>
+            <div class="bloco">
+              <div class="folha" id="folha">
+                <p class="mes">dezembro de 2026</p>
+                <p class="numero">31</p>
+                <p class="diasem">quinta-feira</p>
+                <p class="conta"><span>dia 365 do ano</span><span>último dia</span></p>
+              </div>
+            </div>
+            <div class="puxar" hidden>
+              <button type="button" id="arrancar">Arrancar a folha</button>
+              <button type="button" id="hoje" hidden>Voltar para hoje</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="semana" id="semana" aria-label="Semana de exemplo">
+        <div class="miolo">
+          <noscript>
+            <img
+              src="assets/semana.png"
+              alt="Tela do KronoDay com a semana de duas contas fictícias"
+              width="701"
+              height="453"
+            />
+          </noscript>
+          <div class="janela" id="janela" hidden>
+            <div class="titulo" aria-hidden="true">
+              <span>KronoDay (demonstração)</span><i></i><i></i><i></i>
+            </div>
+            <div class="app">
+              <div class="lateral" id="lateral"></div>
+              <div class="principal">
+                <div class="controles">
+                  <button type="button" data-ir="0">Hoje</button>
+                  <button type="button" data-ir="-1" aria-label="Semana anterior">‹</button>
+                  <button type="button" data-ir="1" aria-label="Próxima semana">›</button>
+                  <strong id="periodo" aria-live="polite"></strong>
+                </div>
+                <div class="grade" id="grade"></div>
+              </div>
+            </div>
+          </div>
+          <p class="legenda">
+            Reprodução da tela do app com contas fictícias. Desmarque as agendas na lateral: o almoço de
+            quarta está nas duas contas e aparece uma vez só.
+          </p>
+        </div>
+      </section>
+
+      <section class="recursos" id="recursos">
+        <div class="miolo">
+          <h2>O que já funciona</h2>
+          <div class="eventos">
+            <article class="ev azul">
+              <h3>Várias contas do Google, juntas</h3>
+              <p>
+                Conecte a da empresa e a pessoal sem sair de nenhuma das duas. Você escolhe qual é a
+                principal, e ela vem primeiro.
+              </p>
+            </article>
+            <article class="ev roxo">
+              <h3>Convite repetido aparece uma vez</h3>
+              <p>Se ele chegou em duas contas, vale o da conta principal.</p>
+            </article>
+            <article class="ev verde">
+              <h3>Reunião a um clique</h3>
+              <p>Links do Meet, Zoom, Teams e Webex viram um botão no evento.</p>
+            </article>
+            <article class="ev vermelho">
+              <h3>Só as agendas que interessam</h3>
+              <p>Ligue e desligue cada uma. O app lembra da escolha na próxima vez.</p>
+            </article>
+            <article class="ev grafite">
+              <h3>Uma conta com problema não derruba as outras</h3>
+              <p>
+                O aviso aparece só nela e, se o acesso expirou, com o botão para reconectar. O resto da
+                semana continua na tela.
+              </p>
+            </article>
+            <article class="ev contorno">
+              <h3>Feito para Windows</h3>
+              <p>Aplicativo nativo, em C# e WinUI 3. Não é um site dentro de uma janela.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="dados" id="dados">
+        <div class="miolo">
+          <div class="entrada">
+            <h2>Do Google para o seu PC, sem ninguém no meio</h2>
+            <p>
+              O KronoDay conversa direto com o Google. A WPC Solutions não tem servidor nesse caminho e
+              não recebe suas agendas, seus eventos nem seu e-mail.
+            </p>
+          </div>
+
+          <div class="caminho" role="img" aria-label="Os dados vão do Google Agenda direto para o seu computador.">
+            <span>Google Agenda</span>
+            <i><b>conexão criptografada</b></i>
+            <span>Seu computador</span>
+          </div>
+
+          <h3>As duas permissões que ele pede</h3>
+          <dl>
+            <div>
+              <dt>Ver a lista das suas agendas</dt>
+              <dd>
+                Para mostrar nome e cor de cada agenda na lateral e deixar você escolher quais aparecem.
+                O e-mail da conta também vem daqui.
+                <code>calendar.calendarlist.readonly</code>
+              </dd>
+            </div>
+            <div>
+              <dt>Ver e editar eventos</dt>
+              <dd>
+                Para montar a semana com título, horário, local, sua resposta e o link da reunião. Hoje o
+                app só lê. Criar, editar, excluir e responder convites ainda está em desenvolvimento e só
+                vai acontecer quando você mandar.
+                <code>calendar.events</code>
+              </dd>
+            </div>
+          </dl>
+
+          <ul class="garantias">
+            <li>
+              <strong>Sua senha não passa pelo app.</strong> O login acontece no seu navegador, na página
+              do Google.
+            </li>
+            <li>
+              <strong>O acesso fica guardado no seu PC.</strong> Ele é criptografado pelo Windows para o
+              seu usuário.
+            </li>
+            <li>
+              <strong>Sem anúncios e sem telemetria.</strong> Desconectar uma conta apaga o acesso dela do
+              computador e pede ao Google para revogá-lo.
+            </li>
+          </ul>
+          <p class="mais"><a href="privacidade/">Ler a política de privacidade</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="miolo">
+        <div>
+          <p class="fim">Dúvidas sobre o KronoDay?</p>
+          <a class="email" href="mailto:contact@wpcsolutions.com.br">contact@wpcsolutions.com.br</a>
+        </div>
+        <ul>
+          <li><a href="privacidade/">Política de privacidade</a></li>
+          <li><a href="termos/">Termos de uso</a></li>
+          <li><a href="../">WPC Solutions</a></li>
+        </ul>
+        <p class="nota">
+          &copy; 2026 WPC Solutions. O KronoDay não é um produto do Google nem tem vínculo com ele. Google
+          Agenda e Google Meet são marcas da Google LLC.
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
