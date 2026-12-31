@@ -69,9 +69,9 @@
         <h2>1. Resumo</h2>
         <ul>
         <li>O KronoDay troca dados <strong>somente entre o seu computador e o Google</strong>. A WPC Solutions não tem servidor nesse caminho e não recebe seus dados.</li>
-        <li>Hoje o aplicativo <strong>só lê</strong> suas agendas e seus eventos. Ele não cria, altera nem exclui nada.</li>
+        <li>A versão atual <strong>só lê</strong> suas agendas e seus eventos. As próximas também vão criar, editar e excluir eventos e responder convites, <strong>sempre por uma ação sua</strong>.</li>
         <li>Não há anúncios, estatísticas de uso, telemetria, venda nem compartilhamento de dados.</li>
-        <li>O acesso às contas fica guardado no seu computador, criptografado pelo Windows.</li>
+        <li>O que o aplicativo guarda fica só no seu computador. O acesso às contas é criptografado pelo Windows.</li>
         <li>Você pode desconectar uma conta a qualquer momento, no aplicativo ou no Google.</li>
         </ul>
         <hr />
@@ -91,11 +91,12 @@
         <li>a descrição, usada apenas para procurar um link de reunião;</li>
         <li>a lista de convidados, usada apenas para saber a sua própria resposta ao convite.</li>
         </ul>
-        <p>A permissão <code>calendar.events</code> também permite alterar eventos. O KronoDay ainda não usa essa parte. Criar, editar e excluir eventos e responder convites estão em desenvolvimento e só vão acontecer por uma ação sua.</p>
+        <p>A permissão <code>calendar.events</code> já inclui <strong>ver e alterar</strong> eventos, e é isso que a tela do Google mostra quando você autoriza. A versão atual do KronoDay usa apenas a leitura.</p>
+        <p>Quando as funções de criar, editar e excluir eventos e de responder convites chegarem, o KronoDay só vai mudar sua agenda quando você mandar. Ele não altera nada por conta própria. Cada mudança vai direto para o Google e aparece para quem tem acesso ao evento.</p>
         <hr />
 
         <h2>3. Como esses dados são usados</h2>
-        <p>Só para o que você vê na tela: montar a semana, mostrar as agendas na lateral, exibir os detalhes de um evento, juntar convites repetidos entre contas e abrir a reunião ou o evento no navegador quando você clica.</p>
+        <p>Só para o que você vê na tela: montar a semana, mostrar as agendas na lateral, exibir os detalhes de um evento, juntar convites repetidos entre contas e abrir a reunião ou o evento no navegador quando você clica. Quando as funções de edição chegarem, também para fazer na sua agenda as mudanças que você pedir.</p>
         <p>Os dados não são usados para publicidade, para criar perfis nem para treinar modelos de inteligência artificial.</p>
         <hr />
 
@@ -105,11 +106,12 @@
         <li><strong><code>contas.dat</code></strong>: o e-mail das contas conectadas, a autorização de acesso que o Google emite para cada uma, a configuração de acesso ao Google que você escolheu ao conectar, qual é a conta principal e quais agendas ficam visíveis. O arquivo é criptografado pelo Windows e só abre com o seu usuário. Se ele não puder ser lido, o aplicativo mantém uma cópia com o final <code>.ilegivel</code> e começa do zero.</li>
         <li><strong><code>erro.log</code></strong>: detalhes técnicos da última falha inesperada do aplicativo. Não é criptografado e não é enviado a ninguém.</li>
         </ul>
-        <p>Agendas e eventos ficam <strong>apenas na memória</strong> enquanto o aplicativo está aberto e somem quando você o fecha.</p>
+        <p>Na versão atual, agendas e eventos ficam <strong>apenas na memória</strong> enquanto o aplicativo está aberto e somem quando você o fecha.</p>
+        <p>Quando o uso sem internet chegar, o KronoDay vai guardar nessa mesma pasta os eventos que já carregou. Eles vão ficar <strong>só no seu computador</strong> e serão apagados quando você desconectar a conta.</p>
         <hr />
 
         <h2>5. Com quem os dados são compartilhados</h2>
-        <p>Com ninguém. O KronoDay se conecta apenas aos serviços do Google, por conexão criptografada (HTTPS), para o login e para ler suas agendas. O que o Google faz com os dados da sua conta segue a <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.</p>
+        <p>Com ninguém. O KronoDay se conecta apenas aos serviços do Google, por conexão criptografada (HTTPS), para o login e para acessar suas agendas. O que o Google faz com os dados da sua conta segue a <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.</p>
         <p>Quando você clica para entrar em uma reunião ou abrir um evento, o KronoDay abre o endereço no seu navegador. A partir daí valem as regras do serviço aberto, como Google Meet, Zoom, Microsoft Teams ou Webex.</p>
         <hr />
 
@@ -122,7 +124,7 @@
         <h2>7. Como apagar os dados e retirar o acesso</h2>
         <ul>
         <li><strong>Uma conta:</strong> no KronoDay, abra as opções da conta e escolha <strong>Desconectar</strong>. O acesso é apagado do computador e o aplicativo pede ao Google que o revogue. Seus eventos continuam no Google Agenda.</li>
-        <li><strong>Pelo Google:</strong> remova o KronoDay em <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">myaccount.google.com/connections</a>. O aplicativo deixa de conseguir ler a conta.</li>
+        <li><strong>Pelo Google:</strong> remova o KronoDay em <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">myaccount.google.com/connections</a>. O aplicativo deixa de conseguir acessar a conta.</li>
         <li><strong>Tudo:</strong> desconecte as contas, feche o aplicativo e apague a pasta <code>%LOCALAPPDATA%\KronoDay</code>.</li>
         </ul>
         <p>O que está em <code>contas.dat</code> permanece no computador até você fazer isso. Não temos cópia para apagar.</p>
@@ -134,7 +136,7 @@
         <hr />
 
         <h2>9. Mudanças nesta política</h2>
-        <p>Se o KronoDay passar a acessar, usar ou guardar dados de outra forma, esta página será atualizada antes, com nova data no topo. Se a mudança afetar o uso dos dados da sua conta Google, o aplicativo vai avisar e pedir o seu acordo.</p>
+        <p>Se o KronoDay passar a acessar, usar ou guardar dados de forma diferente da descrita aqui, esta página será atualizada antes, com nova data no topo. Se a mudança afetar o uso dos dados da sua conta Google, o aplicativo vai avisar e pedir o seu acordo.</p>
         <hr />
 
         <h2>10. Contato</h2>
