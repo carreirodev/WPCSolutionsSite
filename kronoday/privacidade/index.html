@@ -69,7 +69,7 @@
         <h2>1. Resumo</h2>
         <ul>
         <li>O KronoDay troca dados <strong>somente entre o seu computador e o Google</strong>. A WPC Solutions não tem servidor nesse caminho e não recebe seus dados.</li>
-        <li>A versão atual <strong>só lê</strong> suas agendas e seus eventos. As próximas também vão criar, editar e excluir eventos e responder convites, <strong>sempre por uma ação sua</strong>.</li>
+        <li>O aplicativo lê suas agendas e seus eventos. Ele só cria, altera ou exclui um evento, ou responde a um convite, <strong>depois de um clique seu</strong>.</li>
         <li>Não há anúncios, estatísticas de uso, telemetria, venda nem compartilhamento de dados.</li>
         <li>O que o aplicativo guarda fica só no seu computador. O acesso às contas é criptografado pelo Windows.</li>
         <li>Você pode desconectar uma conta a qualquer momento, no aplicativo ou no Google.</li>
@@ -86,33 +86,46 @@
         </ul>
         <h3>Eventos (<code>calendar.events</code>)</h3>
         <ul>
-        <li>título, data, horário, local, situação e identificadores do evento;</li>
+        <li>título, data, horário, local, situação, repetição e identificadores do evento;</li>
+        <li>se é você quem organiza o evento e se pode alterá-lo;</li>
         <li>o link do evento no Google Agenda e o link da reunião por vídeo;</li>
-        <li>a descrição, usada apenas para procurar um link de reunião;</li>
-        <li>a lista de convidados, usada apenas para saber a sua própria resposta ao convite.</li>
+        <li>as notas do evento, mostradas quando você abre o evento, para ver ou para editar, e usadas para procurar um link de reunião;</li>
+        <li>os convidados, com nome, e-mail e resposta de cada um, mostrados quando você abre o evento, para ver ou para editar, e usados para saber a sua resposta ao convite e contar quem o Google vai avisar.</li>
         </ul>
-        <p>A permissão <code>calendar.events</code> já inclui <strong>ver e alterar</strong> eventos, e é isso que a tela do Google mostra quando você autoriza. A versão atual do KronoDay usa apenas a leitura.</p>
-        <p>Quando as funções de criar, editar e excluir eventos e de responder convites chegarem, o KronoDay só vai mudar sua agenda quando você mandar. Ele não altera nada por conta própria. Cada mudança vai direto para o Google e aparece para quem tem acesso ao evento.</p>
+        <p>A permissão <code>calendar.events</code> inclui <strong>ver e alterar</strong> eventos, e é isso que a tela do Google mostra quando você autoriza. O KronoDay só muda sua agenda depois que você clica em <strong>Criar</strong>, em <strong>Salvar</strong>, em <strong>Excluir</strong> ou na resposta a um convite. Nada muda sozinho.</p>
+        <p>Cada mudança vai direto para o Google e aparece para quem tem acesso ao evento. Se ele tem convidados, o Google envia a eles os e-mails de convite, mudança ou cancelamento. O KronoDay avisa antes de você salvar e, antes de excluir, diz quantos convidados vão receber o cancelamento. Quando você responde a um convite, a resposta vai para quem organiza.</p>
+        <p>Se a tela diz que um evento reúne convites iguais, a resposta e a exclusão valem para todos eles.</p>
+        <p>Antes da primeira mudança, o KronoDay mostra um aviso com o link para esta política e pede o seu acordo. Se já houver uma conta conectada, o aviso aparece ao abrir o aplicativo, até você concordar. Sem o acordo, você continua vendo a agenda, mas o aplicativo não cria, altera nem exclui eventos e não responde convites.</p>
         <hr />
 
         <h2>3. Como esses dados são usados</h2>
-        <p>Só para o que você vê na tela: montar a semana, mostrar as agendas na lateral, exibir os detalhes de um evento, juntar convites repetidos entre contas e abrir a reunião ou o evento no navegador quando você clica. Quando as funções de edição chegarem, também para fazer na sua agenda as mudanças que você pedir.</p>
+        <p>Só para o que você vê e faz no aplicativo:</p>
+        <ul>
+        <li>mostrar suas agendas e seus eventos e juntar convites repetidos entre contas;</li>
+        <li>abrir um evento para você ver, com as notas e os convidados;</li>
+        <li>abrir um evento para você editar e enviar ao Google o que você preencheu ou mudou;</li>
+        <li>criar uma sala do Google Meet, se você pedir;</li>
+        <li>informar ao Google o fuso horário do computador ao criar um evento, para o horário ficar certo;</li>
+        <li>buscar eventos: o texto da busca vai para o Google, que procura em todas as agendas das contas conectadas, mesmo nas que você escondeu;</li>
+        <li>abrir no navegador a reunião, o evento ou um link das notas, quando você clica.</li>
+        </ul>
         <p>Os dados não são usados para publicidade, para criar perfis nem para treinar modelos de inteligência artificial.</p>
         <hr />
 
         <h2>4. O que fica no seu computador</h2>
         <p>O KronoDay guarda seus arquivos na pasta <code>%LOCALAPPDATA%\KronoDay</code>:</p>
         <ul>
-        <li><strong><code>contas.dat</code></strong>: o e-mail das contas conectadas, a autorização de acesso que o Google emite para cada uma, a configuração de acesso ao Google que você escolheu ao conectar, qual é a conta principal e quais agendas ficam visíveis. O arquivo é criptografado pelo Windows e só abre com o seu usuário. Se ele não puder ser lido, o aplicativo mantém uma cópia com o final <code>.ilegivel</code> e começa do zero.</li>
+        <li><strong><code>contas.dat</code></strong>: o e-mail das contas conectadas, a autorização de acesso que o Google emite para cada uma, a configuração de acesso ao Google que você escolheu ao conectar, qual é a conta principal, quais agendas ficam visíveis, a última visão usada e se você concordou com o aviso sobre o uso dos dados. O arquivo é criptografado pelo Windows e só abre com o seu usuário. Se ele não puder ser lido, o aplicativo mantém uma cópia com o final <code>.ilegivel</code> e começa do zero.</li>
         <li><strong><code>erro.log</code></strong>: detalhes técnicos da última falha inesperada do aplicativo. Não é criptografado e não é enviado a ninguém.</li>
         </ul>
-        <p>Na versão atual, agendas e eventos ficam <strong>apenas na memória</strong> enquanto o aplicativo está aberto e somem quando você o fecha.</p>
+        <p>Na versão atual, agendas e eventos, inclusive notas e convidados, ficam <strong>apenas na memória</strong> enquanto o aplicativo está aberto e somem quando você o fecha.</p>
         <p>Quando o uso sem internet chegar, o KronoDay vai guardar nessa mesma pasta os eventos que já carregou. Eles vão ficar <strong>só no seu computador</strong> e serão apagados quando você desconectar a conta.</p>
         <hr />
 
         <h2>5. Com quem os dados são compartilhados</h2>
-        <p>Com ninguém. O KronoDay se conecta apenas aos serviços do Google, por conexão criptografada (HTTPS), para o login e para acessar suas agendas. O que o Google faz com os dados da sua conta segue a <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.</p>
-        <p>Quando você clica para entrar em uma reunião ou abrir um evento, o KronoDay abre o endereço no seu navegador. A partir daí valem as regras do serviço aberto, como Google Meet, Zoom, Microsoft Teams ou Webex.</p>
+        <p>A WPC Solutions não compartilha seus dados com ninguém, porque não os recebe. O KronoDay se conecta apenas aos serviços do Google, por conexão criptografada (HTTPS), para o login e para acessar suas agendas. O que o Google faz com os dados da sua conta segue a <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.</p>
+        <p>Quando você muda um evento com convidados, é o Google que avisa essas pessoas por e-mail.</p>
+        <p>Quando você clica para entrar em uma reunião, abrir um evento no Google Agenda ou seguir um link das notas, o KronoDay abre o endereço no seu navegador. A partir daí valem as regras do serviço aberto, como Google Meet, Zoom, Microsoft Teams ou Webex.</p>
         <hr />
 
         <h2>6. Uso Limitado dos dados do Google</h2>
