@@ -532,4 +532,51 @@ function criar(tag, classe, texto) {
   estreita.addEventListener("change", desenhar);
   porId("janela").hidden = rede.hidden = false;
   desenhar();
+
+  // ---------- a janela compacta, no canto do Windows: lá são sempre 08:50 de hoje ----------
+  {
+    const QUANTOS = 5, AGORA = 8 + 50 / 60, de = domingo(mes1(hoje()));
+    const lista = compromissos(de, mes1(hoje(), 2)).filter((e) => !e.feriado);
+    const reuniao = { agenda: "empresa", titulo: "Reunião de equipe", inicio: hoje(), hora: 9, dura: 1, dias: 1, video: true };
+    if (!noDia(lista, hoje()).some((e) => e.titulo === reuniao.titulo)) lista.push(reuniao); // a mesma da notificação
+    const dia = (e) => (e.inicio < hoje() ? hoje() : e.inicio);
+    const proximos = lista
+      .filter((e) => e.resposta !== "recusado" && !(e.tarefa && e.hora === null) && (somar(e.inicio, e.dias) > somar(hoje(), 1) || (noDia([e], hoje()).length && (e.hora === null || e.hora + e.dura > AGORA))))
+      .sort((a, b) => dia(a) - dia(b) || (a.hora ?? -1) - (b.hora ?? -1))
+      .slice(0, QUANTOS);
+
+    const desenho = (classe, d) => {
+      const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS(s.namespaceURI, "path");
+      s.setAttribute("viewBox", "0 0 20 20");
+      s.setAttribute("class", classe);
+      p.setAttribute("d", d);
+      s.append(p);
+      return s;
+    };
+    const faixa = criar("p", "", mesAno(hoje())), linhas = criar("div", "linhas");
+    faixa.append(desenho("", "M11.5 4H16v4.5M16 4l-5 5M8.5 16H4v-4.5M4 16l5-5"));
+    const eventos = lista.filter((e) => !e.tarefa);
+    const m = miniatura(mes1(hoje()), (d) => {
+      const c = criar("span", "", d.getDate());
+      c.dataset.n = Math.min(3, noDia(eventos, d).length);
+      return c;
+    });
+    let ultimo = 0;
+    for (const e of proximos) {
+      const d = dia(e), falta = Math.round((d - hoje()) / 864e5), ate = somar(e.inicio, e.dias - 1);
+      if (d.getTime() !== ultimo) linhas.append(criar("h3", folga(d) ? "dom" : "", maiuscula(`${falta === 0 ? "hoje, " : falta === 1 ? "amanhã, " : ""}${diaInteiro(d)}`)));
+      ultimo = d.getTime();
+      const quandoE = e.tarefa ? `Tarefa, ${relogio(e.hora)}` : e.hora !== null ? `${relogio(e.hora)} às ${relogio(e.hora + e.dura)}` : ate > d ? `O dia todo, até ${diaMes(ate)}` : "O dia todo";
+      const linha = criar("div"), textos = criar("div");
+      linha.style.setProperty("--cor", agenda(e.agenda).cor);
+      textos.append(criar("b", "", e.titulo), criar("span", "", `${quandoE}${e.resposta === "pendente" ? ", sem resposta" : ""}${e.local ? `, ${e.local}` : ""}`));
+      linha.append(textos);
+      if (e.video) linha.append(desenho("", "M3 6h9v8H3zM12 9l5-3v8l-5-3"));
+      linhas.append(linha);
+    }
+    porId("compacta").append(faixa, m, linhas);
+    porId("compacta").hidden = false;
+    const canto = porId("canto");
+    canto.setAttribute("aria-label", `${canto.getAttribute("aria-label")} Abaixo dela, a janela compacta do KronoDay, com o mês de hoje e os próximos ${QUANTOS} compromissos.`);
+  }
 }

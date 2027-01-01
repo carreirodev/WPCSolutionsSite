@@ -190,6 +190,13 @@
             </p>
             <dl>
               <div>
+                <dt>Um clique no ícone</dt>
+                <dd>
+                  Abre a janela compacta, com o mês e os próximos 5 compromissos. Você escolhe quantos
+                  aparecem, de 1 a 10. O segundo clique abre o KronoDay inteiro.
+                </dd>
+              </div>
+              <div>
                 <dt>Aviso antes do compromisso</dt>
                 <dd>
                   Uma notificação 10 minutos antes, com o botão para entrar na reunião. Você muda a
@@ -208,21 +215,17 @@
           </div>
           <div
             class="canto"
+            id="canto"
             role="img"
-            aria-label="Canto da tela do Windows: o menu do ícone do KronoDay, com Abrir, Novo evento ou tarefa, Configurações e Sair, e a notificação da Reunião de equipe, das 9 às 10 horas, com o botão Entrar no Google Meet."
+            aria-label="Canto da tela do Windows, com a notificação da Reunião de equipe, das 9 às 10 horas, e o botão Entrar no Google Meet."
           >
-            <ul class="menu">
-              <li>Abrir o KronoDay</li>
-              <li>Novo evento ou tarefa <span>Ctrl+Alt+K</span></li>
-              <li>Configurações</li>
-              <li>Sair</li>
-            </ul>
             <div class="toast">
               <p class="de"><img src="assets/icon.svg" alt="" width="18" height="18" />KronoDay</p>
               <p><b>Reunião de equipe</b></p>
               <p>09:00 às 10:00</p>
               <p class="entrar">Entrar no Google Meet</p>
             </div>
+            <div class="compacta" id="compacta" hidden></div>
           </div>
         </div>
         <div class="tarefas-do-windows" aria-hidden="true">
