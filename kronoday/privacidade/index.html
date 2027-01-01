@@ -90,7 +90,7 @@
         <li>título, data, horário, local, situação, identificadores e se ele faz parte de uma série;</li>
         <li>se é você quem organiza o evento e se pode alterá-lo;</li>
         <li>o link do evento no Google Agenda e os endereços para entrar na reunião, por vídeo ou telefone;</li>
-        <li>as notas do evento, só para procurar o link da reunião, que o Zoom e o Teams costumam pôr ali;</li>
+        <li>as notas do evento, só para procurar o link da reunião, que o Zoom e o Teams costumam pôr ali, e, nas agendas de feriados do Google, para saber se o dia é de folga;</li>
         <li>a resposta de cada convidado e se ele é uma sala, sem nome nem e-mail, só para saber a sua resposta e contar quem o Google vai avisar.</li>
         </ul>
         <p>Os nomes, os e-mails e os comentários dos convidados, o nome e o e-mail de quem organiza, os anexos, o PIN e a senha da reunião só chegam ao aplicativo quando você abre, cria ou altera um evento ou responde a um convite. A exceção é o que já estiver escrito no título, no local, nas notas ou no próprio link da reunião.</p>
@@ -139,7 +139,7 @@
         <p>Nessa pasta ficam estes arquivos:</p>
         <ul>
         <li><strong><code>contas.dat</code></strong>: o e-mail das contas conectadas, a autorização de acesso que o Google emite para cada uma, a identificação do aplicativo no Google com que cada uma entrou, qual é a conta principal, quais agendas ficam visíveis, se as tarefas aparecem, a última visão usada, a antecedência dos avisos, quantos compromissos a janela compacta mostra, o atalho de teclado escolhido, se você já foi avisado de que o aplicativo continua ao lado do relógio e se você concordou com o aviso sobre o uso dos dados. O arquivo é criptografado pelo Windows e só abre com o seu usuário.</li>
-        <li><strong><code>eventos.dat</code></strong>: as agendas e os eventos que o aplicativo já carregou, para a agenda abrir sem internet. De cada agenda, ele guarda a conta, o identificador, o nome, a cor, a sua permissão e quando ela foi lida. De cada evento, o título, o início, o fim, o local, a sua resposta, quantos são os convidados, se você pode alterá-lo, os identificadores e os links do evento e da reunião. <strong>O link da reunião pode trazer a senha dela</strong>, como acontece no Zoom, e o local também, se alguém a escreveu ali. O arquivo é criptografado pelo Windows e só abre com o seu usuário.</li>
+        <li><strong><code>eventos.dat</code></strong>: as agendas e os eventos que o aplicativo já carregou, para a agenda abrir sem internet. De cada agenda, ele guarda a conta, o identificador, o nome, a cor, a sua permissão e quando ela foi lida. De cada evento, o título, o início, o fim, o local, a sua resposta, quantos são os convidados, se você pode alterá-lo, se é um feriado de folga, os identificadores e os links do evento e da reunião. <strong>O link da reunião pode trazer a senha dela</strong>, como acontece no Zoom, e o local também, se alguém a escreveu ali. O arquivo é criptografado pelo Windows e só abre com o seu usuário.</li>
         <li><strong><code>tarefas.dat</code></strong>: as tarefas que você cria, com título, dia, hora (se você colocar), notas e o dia em que foram concluídas. O arquivo é criptografado pelo Windows e só abre com o seu usuário.</li>
         <li><strong><code>erro.log</code></strong>: detalhes técnicos da última falha inesperada do aplicativo. Não é criptografado e não é enviado a ninguém.</li>
         </ul>
@@ -155,7 +155,7 @@
         <h3>O que fica fora dessa pasta</h3>
         <p>O conteúdo das notificações, de eventos e de tarefas, também fica gravado: o Windows o guarda em um arquivo dele, no seu usuário, e é ele que decide quando apagar esse registro.</p>
         <p>Se você ligar <strong>Iniciar com o Windows</strong>, que vem desligado, o aplicativo registra isso no Windows. Ele passa a abrir junto com o computador, só com o ícone ao lado do relógio, e já lê as agendas.</p>
-        <p>A versão em <code>.zip</code> também registra no Windows o nome e o ícone do KronoDay, para poder mostrar notificações. Esse registro não tem dados das suas contas nem das suas tarefas e pode continuar no Windows depois que você apagar a pasta.</p>
+        <p>A versão em <code>.zip</code> também registra no Windows o nome e o ícone do KronoDay, para poder mostrar notificações. Esse registro não tem dados das suas contas nem das suas tarefas e pode continuar no Windows depois que você apagar a pasta. Se você fixar o KronoDay na barra de tarefas, essa versão também troca o ícone do atalho, para mostrar o dia de hoje.</p>
         <p>O atalho de teclado que abre um evento novo funciona em qualquer programa porque o Windows avisa o KronoDay quando você usa essa combinação. O aplicativo não lê o que você digita em outros programas.</p>
         <p>O que você copia vai para a área de transferência do Windows, como em qualquer programa, e pode ficar no histórico dela se você tiver ligado esse recurso.</p>
         <hr />

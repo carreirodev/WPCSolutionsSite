@@ -158,7 +158,7 @@ function criar(tag, classe, texto) {
         [10, 12, "Nossa Senhora Aparecida"], [11, 2, "Finados"], [11, 15, "Proclamação da República"], [11, 20, "Consciência Negra"], [12, 25, "Natal"]])
         por(new Date(ano, mesDele - 1, dia), nome);
     }
-    return anos[ano][d.getTime()];
+    return agenda("feriados").ligada ? anos[ano][d.getTime()] : undefined;
   }
   const folga = (d) => d.getDay() === 0 || !!feriado(d)?.nacional;
 
@@ -429,7 +429,7 @@ function criar(tag, classe, texto) {
       .sort((a, b) => a.inicio - b.inicio || a.hora - b.hora)[0];
     const textos = criar("div");
     textos.append(criar("b", "", diaLongo(agora)));
-    if (feriado(hoje())) textos.append(criar("em", "", feriado(hoje()).nome));
+    if (feriado(hoje())) textos.append(criar("em", feriado(hoje()).nacional ? "" : "fraco", feriado(hoje()).nome));
     if (proximo) {
       const falta = Math.round((proximo.inicio - hoje()) / 864e5), minutos = Math.ceil((proximo.hora - h) * 60);
       const em = falta === 1 ? `Amanhã, ${relogio(proximo.hora)}` : falta ? `${diaCurto(proximo.inicio)}, ${relogio(proximo.hora)}`
