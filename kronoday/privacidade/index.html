@@ -133,7 +133,7 @@
         <p>O KronoDay guarda seus arquivos em uma pasta do seu usuário do Windows. Ela depende de como você instalou o aplicativo:</p>
         <ul>
         <li><strong>Versão em <code>.zip</code></strong>: <code>%LOCALAPPDATA%\KronoDay</code>.</li>
-        <li><strong>Versão da Microsoft Store</strong>: uma pasta que o Windows separa para o aplicativo, <code>%LOCALAPPDATA%\<wbr />Packages\<wbr />WPCSolutions.KronoDay_<wbr />8rc0q4yanedb4\<wbr />LocalCache\<wbr />Local\<wbr />KronoDay</code>. Se a pasta da versão em <code>.zip</code> já existir, o aplicativo continua nela, com as mesmas contas e tarefas.</li>
+        <li><strong>Versão da Microsoft Store</strong>: uma pasta que o Windows separa para o aplicativo, <code>%LOCALAPPDATA%\<wbr />Packages\<wbr />WPCSolutions.KronoDay_<wbr />8rc0q4yanedb4\<wbr />LocalCache\<wbr />Local\<wbr />KronoDay</code>. Se você já usava a versão em <code>.zip</code>, o aplicativo continua na pasta dela, com as mesmas contas e tarefas. Se começou a usar a versão em <code>.zip</code> depois, cada versão pode ter a sua própria cópia dos arquivos.</li>
         </ul>
         <p>Nessa pasta ficam estes arquivos:</p>
         <ul>
@@ -171,7 +171,7 @@
 
         <h2>7. Como apagar os dados e retirar o acesso</h2>
         <ul>
-        <li><strong>Uma conta:</strong> no KronoDay, abra as opções da conta e escolha <strong>Desconectar</strong>. O acesso e os eventos guardados dessa conta são apagados do computador na hora, e o aplicativo pede ao Google que revogue o acesso. Seus eventos continuam no Google Agenda, e suas tarefas continuam no aplicativo, porque não pertencem a nenhuma conta.</li>
+        <li><strong>Uma conta:</strong> no KronoDay, abra as opções da conta e escolha <strong>Desconectar</strong>. O acesso e os eventos guardados dessa conta são apagados do computador na hora, e o aplicativo pede ao Google que revogue o acesso. Seus eventos continuam no Google Agenda, e suas tarefas continuam no aplicativo, porque não pertencem a nenhuma conta. Se você usa a versão da Microsoft Store e a versão em <code>.zip</code>, desconecte a conta nas duas.</li>
         <li><strong>Pelo Google:</strong> remova o KronoDay em <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">myaccount.google.com/connections</a>. O aplicativo deixa de conseguir acessar a conta, mas <strong>os eventos que já guardou continuam no computador</strong> até você desconectar a conta também no KronoDay.</li>
         <li><strong>Uma tarefa:</strong> exclua a tarefa no KronoDay. Ela sai do arquivo <code>tarefas.dat</code> na hora, e você tem até 15 segundos para desfazer.</li>
         <li><strong>Tudo:</strong> desconecte as contas, desligue <strong>Iniciar com o Windows</strong> e use <strong>Sair</strong> no menu do ícone ao lado do relógio. Se você instalou pela Microsoft Store, desinstale o KronoDay, e o Windows apaga a pasta dele. Se você já usou a versão em <code>.zip</code> neste computador, apague também a pasta <code>%LOCALAPPDATA%\KronoDay</code>, que a desinstalação não remove. Isso apaga todas as suas tarefas. Só voltam as que você tiver exportado.</li>
