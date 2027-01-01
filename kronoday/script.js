@@ -474,7 +474,6 @@ function criar(tag, classe, texto) {
     const atraso = porId("atraso");
     atraso.hidden = !semRede;
     atraso.textContent = semRede ? `Sem conexão com o Google. Mostrando a agenda como estava hoje às ${formato({ hour: "2-digit", minute: "2-digit" })(abertaEm)}.` : "";
-    porId("lateral").classList.toggle("sem-rede", semRede);
     const rolo = grade.querySelector(".rolo");
     if (rolo) rolo.scrollTop = rolado;
     if (foco) [...grade.querySelectorAll("[aria-label]")].find((e) => e.getAttribute("aria-label") === foco)?.focus({ preventScroll: true });
@@ -496,7 +495,6 @@ function criar(tag, classe, texto) {
     const grupo = criar("fieldset"), caixas = criar("div", "caixas");
     const nome = criar("legend", c.email ? "" : "so-leitor", c.email ?? "Tarefas e feriados");
     if (c.principal) nome.append(criar("small", "", "Conta principal"));
-    if (c.email) nome.append(criar("small", "erro", "Sem conexão com o Google."));
     for (const a of agendas.filter((x) => x.conta === c)) {
       const rotulo = criar("label"), caixa = criar("input"), cor = criar("i");
       caixa.type = "checkbox";

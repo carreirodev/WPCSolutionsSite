@@ -166,8 +166,6 @@ noscript img { margin-inline: auto; }
 .lateral fieldset + fieldset { margin-top: 14px; }
 .lateral legend { padding: 0; font-weight: 650; font-size: 15px; overflow-wrap: anywhere; }
 .lateral small { display: block; color: #b9bcc3; font-size: 13px; font-weight: 400; }
-.lateral .erro { display: none; color: #ffb3b0; }
-.lateral.sem-rede .erro { display: block; }
 .lateral label { display: flex; align-items: center; gap: 9px; min-height: 31px; cursor: pointer; }
 .lateral input { width: 18px; height: 18px; accent-color: #4cc2ff; }
 .lateral label i { flex: none; width: 11px; height: 11px; border-radius: 3px; background: var(--cor); }
