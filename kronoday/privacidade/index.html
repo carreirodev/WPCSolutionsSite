@@ -56,7 +56,7 @@
       <header class="legal-header">
         <h1>Política de Privacidade</h1>
         <div class="legal-meta">
-          <p><strong>Última atualização:</strong> 31 de dezembro de 2026</p>
+          <p><strong>Última atualização:</strong> 1º de janeiro de 2027</p>
           <p><strong>Aplicativo:</strong> KronoDay</p>
           <p><strong>Plataforma:</strong> Windows</p>
           <p><strong>Responsável:</strong> WPC Solutions</p>
@@ -64,14 +64,14 @@
       </header>
 
       <article class="legal-content">
-        <p>O <strong>KronoDay</strong> é uma agenda para Windows que mostra, numa mesma semana, os eventos de uma ou mais contas do Google Agenda. Esta política descreve o que ele acessa na sua conta Google, para que usa, onde guarda e como você apaga.</p>
+        <p>O <strong>KronoDay</strong> é uma agenda para Windows que mostra, numa mesma semana, os eventos de uma ou mais contas do Google Agenda. Esta política descreve o que ele acessa na sua conta Google, para que usa, onde guarda e como você apaga. Ela também trata das tarefas que você cria no aplicativo.</p>
 
         <h2>1. Resumo</h2>
         <ul>
         <li>O KronoDay troca dados <strong>somente entre o seu computador e o Google</strong>. A WPC Solutions não tem servidor nesse caminho e não recebe seus dados.</li>
         <li>O aplicativo lê suas agendas e seus eventos. Ele só cria, altera ou exclui um evento, ou responde a um convite, <strong>depois de um clique seu</strong>.</li>
         <li>O aplicativo não tem anúncios, estatísticas de uso nem telemetria. Seus dados não são vendidos nem compartilhados.</li>
-        <li>O que o aplicativo guarda fica só no seu computador. O acesso às contas é criptografado pelo Windows.</li>
+        <li>O que o aplicativo guarda fica só no seu computador. O acesso às contas e as suas tarefas são criptografados pelo Windows.</li>
         <li>Você pode desconectar uma conta a qualquer momento, no aplicativo ou no Google.</li>
         </ul>
         <hr />
@@ -85,16 +85,16 @@
         <li>o e-mail da conta, que o Google usa como identificador da agenda principal.</li>
         </ul>
         <h3>Eventos (<code>calendar.events</code>)</h3>
-        <p>Para montar a agenda e fazer buscas, o KronoDay recebe do Google os eventos e usa:</p>
+        <p>Para montar a agenda e fazer buscas, o KronoDay pede ao Google só estes dados de cada evento:</p>
         <ul>
-        <li>título, data, horário, local, situação, repetição e identificadores do evento;</li>
+        <li>título, data, horário, local, situação, identificadores e se ele faz parte de uma série;</li>
         <li>se é você quem organiza o evento e se pode alterá-lo;</li>
-        <li>o link do evento no Google Agenda e o link da reunião por vídeo;</li>
-        <li>as notas do evento, só para procurar um link de reunião;</li>
-        <li>os convidados, só para saber a sua resposta ao convite e contar quem o Google vai avisar.</li>
+        <li>o link do evento no Google Agenda e os endereços para entrar na reunião, por vídeo ou telefone;</li>
+        <li>as notas do evento, só para procurar o link da reunião, que o Zoom e o Teams costumam pôr ali;</li>
+        <li>a resposta de cada convidado e se ele é uma sala, sem nome nem e-mail, só para saber a sua resposta e contar quem o Google vai avisar.</li>
         </ul>
-        <p>Junto com eles podem vir outros dados do evento, que o aplicativo descarta sem mostrar nem gravar.</p>
-        <p>Quando você abre um evento, o KronoDay busca e mostra também os detalhes dele:</p>
+        <p>Os nomes, os e-mails e os comentários dos convidados, o nome e o e-mail de quem organiza, os anexos, o PIN e a senha da reunião só chegam ao aplicativo quando você abre, cria ou altera um evento ou responde a um convite. A exceção é o que já estiver escrito no título, no local, nas notas ou no próprio link da reunião.</p>
+        <p>Quando você abre um evento, o KronoDay busca e mostra os detalhes dele:</p>
         <ul>
         <li>as notas, com os links;</li>
         <li>os convidados, com nome ou e-mail, a resposta de cada um, o comentário que a pessoa deixou ao responder e se a presença dela é opcional;</li>
@@ -120,7 +120,7 @@
         <li>abrir um evento para você editar e enviar ao Google o que você preencheu ou mudou;</li>
         <li>criar uma sala do Google Meet, se você pedir;</li>
         <li>informar ao Google o fuso horário do computador ao criar um evento, para o horário ficar certo;</li>
-        <li>buscar eventos: o texto da busca vai para o Google, que procura em todas as agendas das contas conectadas, mesmo nas que você escondeu;</li>
+        <li>buscar: o texto digitado vai para o Google, que procura em todas as agendas das contas conectadas, mesmo nas que você escondeu. O aplicativo procura nas suas tarefas sem sair do computador, mas o texto da busca vai para o Google do mesmo jeito se houver uma conta conectada;</li>
         <li>abrir a reunião, o evento, um anexo ou um link das notas ou do local, quando você clica;</li>
         <li>copiar o link da reunião ou os e-mails dos convidados, quando você clica no botão de copiar.</li>
         </ul>
@@ -130,9 +130,12 @@
         <h2>4. O que fica no seu computador</h2>
         <p>O KronoDay guarda seus arquivos na pasta <code>%LOCALAPPDATA%\KronoDay</code>:</p>
         <ul>
-        <li><strong><code>contas.dat</code></strong>: o e-mail das contas conectadas, a autorização de acesso que o Google emite para cada uma, a configuração de acesso ao Google que você escolheu ao conectar, qual é a conta principal, quais agendas ficam visíveis, a última visão usada e se você concordou com o aviso sobre o uso dos dados. O arquivo é criptografado pelo Windows e só abre com o seu usuário. Se ele não puder ser lido, o aplicativo mantém uma cópia com o final <code>.ilegivel</code> e começa do zero.</li>
+        <li><strong><code>contas.dat</code></strong>: o e-mail das contas conectadas, a autorização de acesso que o Google emite para cada uma, a configuração de acesso ao Google que você escolheu ao conectar, qual é a conta principal, quais agendas ficam visíveis, se as tarefas aparecem, a última visão usada e se você concordou com o aviso sobre o uso dos dados. O arquivo é criptografado pelo Windows e só abre com o seu usuário.</li>
+        <li><strong><code>tarefas.dat</code></strong>: as tarefas que você cria, com título, dia, hora (se você colocar), notas e o dia em que foram concluídas. O arquivo é criptografado pelo Windows e só abre com o seu usuário.</li>
         <li><strong><code>erro.log</code></strong>: detalhes técnicos da última falha inesperada do aplicativo. Não é criptografado e não é enviado a ninguém.</li>
         </ul>
+        <p>Se <code>contas.dat</code> ou <code>tarefas.dat</code> não puder ser lido, o aplicativo começa um arquivo novo e guarda ao lado uma cópia do antigo, como estava, com a data e a hora no nome: por exemplo, <code>tarefas.dat.ilegivel-20270115-093000</code>. Cada falha gera uma cópia. No caso das tarefas, ele também avisa.</p>
+        <p>As tarefas <strong>não vão para o Google nem para nenhum outro lugar</strong> e não pertencem a nenhuma conta: você pode usá-las sem conectar nenhuma. Elas não têm cópia de segurança: se o arquivo se perder, não há como recuperá-las.</p>
         <p>Na versão atual, agendas e eventos, inclusive os detalhes listados na seção 2, ficam <strong>apenas na memória</strong> enquanto o aplicativo está aberto e somem quando você o fecha.</p>
         <p>O que você copia vai para a área de transferência do Windows, como em qualquer programa, e pode ficar no histórico dela se você tiver ligado esse recurso.</p>
         <p>Quando o uso sem internet chegar, o KronoDay vai guardar nessa mesma pasta os eventos que já carregou. Eles vão ficar <strong>só no seu computador</strong> e serão apagados quando você desconectar a conta.</p>
@@ -152,11 +155,13 @@
 
         <h2>7. Como apagar os dados e retirar o acesso</h2>
         <ul>
-        <li><strong>Uma conta:</strong> no KronoDay, abra as opções da conta e escolha <strong>Desconectar</strong>. O acesso é apagado do computador e o aplicativo pede ao Google que o revogue. Seus eventos continuam no Google Agenda.</li>
+        <li><strong>Uma conta:</strong> no KronoDay, abra as opções da conta e escolha <strong>Desconectar</strong>. O acesso é apagado do computador e o aplicativo pede ao Google que o revogue. Seus eventos continuam no Google Agenda, e suas tarefas continuam no aplicativo, porque não pertencem a nenhuma conta.</li>
         <li><strong>Pelo Google:</strong> remova o KronoDay em <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">myaccount.google.com/connections</a>. O aplicativo deixa de conseguir acessar a conta.</li>
-        <li><strong>Tudo:</strong> desconecte as contas, feche o aplicativo e apague a pasta <code>%LOCALAPPDATA%\KronoDay</code>.</li>
+        <li><strong>Uma tarefa:</strong> exclua a tarefa no KronoDay. Ela sai do arquivo <code>tarefas.dat</code> na hora, e você tem até 15 segundos para desfazer.</li>
+        <li><strong>Tudo:</strong> desconecte as contas, feche o aplicativo e apague a pasta <code>%LOCALAPPDATA%\KronoDay</code>. Isso apaga também todas as suas tarefas, sem volta.</li>
         </ul>
-        <p>O que está em <code>contas.dat</code> permanece no computador até você fazer isso. Não temos cópia para apagar.</p>
+        <p>As cópias de arquivos que não puderam ser lidos (seção 4) só saem do computador quando você as apaga ou apaga a pasta. Desconectar uma conta não as remove. Uma cópia de <code>contas.dat</code> pode conter um acesso antigo: para anulá-lo, remova o KronoDay também pelo Google.</p>
+        <p>Não temos cópia de nada disso.</p>
         <hr />
 
         <h2>8. Visitas a este site</h2>
@@ -166,7 +171,7 @@
         <hr />
 
         <h2>9. Seus direitos</h2>
-        <p>A Lei Geral de Proteção de Dados (LGPD) garante o direito de saber quais dados são tratados, corrigi-los e apagá-los. Como os dados da sua agenda não chegam à WPC Solutions, esse controle está nas suas mãos, no aplicativo e na sua conta Google.</p>
+        <p>A Lei Geral de Proteção de Dados (LGPD) garante o direito de saber quais dados são tratados, corrigi-los e apagá-los. Como os dados da sua agenda e as suas tarefas não chegam à WPC Solutions, esse controle está nas suas mãos, no aplicativo e na sua conta Google.</p>
         <p>Se você nos escrever, usamos seu e-mail e sua mensagem apenas para responder. Você pode pedir que sejam apagados.</p>
         <hr />
 
