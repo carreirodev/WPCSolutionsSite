@@ -125,7 +125,8 @@
         <li>copiar o link da reunião ou os e-mails dos convidados, quando você clica no botão de copiar;</li>
         <li>avisar antes dos compromissos, com uma notificação do Windows.</li>
         </ul>
-        <p>A notificação mostra o título, a hora e o local do evento e um botão para entrar na reunião. Ela fica na central de notificações até o evento acabar, você a dispensar ou sair do aplicativo, e pode aparecer na tela de bloqueio, conforme a configuração do Windows. Só avisam as agendas visíveis e os convites que você não recusou. As tarefas com hora avisam na hora marcada. Você pode desligar todos os avisos.</p>
+        <p>A notificação mostra o título, a hora e o local do evento e um botão para entrar na reunião. O link da reunião não vai nela, a não ser que alguém o tenha escrito no título ou no local. Ela fica na central de notificações até o evento acabar, você a dispensar, desconectar a conta, sair do aplicativo ou reiniciar o computador. Também pode aparecer na tela de bloqueio, conforme a configuração do Windows.</p>
+        <p>Só avisam as agendas visíveis e os convites que você não recusou. Eventos de um dia inteiro ou mais não avisam. As tarefas com hora avisam na hora marcada, com o título e a hora, e essa notificação fica até o fim do dia. Você pode desligar todos os avisos nas configurações do aplicativo.</p>
         <p>Os dados não são usados para publicidade, para criar perfis nem para treinar modelos de inteligência artificial.</p>
         <hr />
 
@@ -152,8 +153,10 @@
         <p><strong>Exportar tarefas</strong> cria um arquivo <code>.json</code> onde você escolher, com o título, o dia, a hora, as notas, o dia de conclusão e um código interno de cada uma. Esse arquivo <strong>não é criptografado</strong>: quem abrir consegue ler. O aplicativo avisa isso depois de salvar. O KronoDay não envia o arquivo, não guarda onde ele ficou e não o apaga. Se você salvar em uma pasta sincronizada, como a do OneDrive ou a do Google Drive, esse serviço também recebe uma cópia.</p>
         <p><strong>Importar tarefas</strong> lê um arquivo desses só quando você o escolhe e grava as tarefas em <code>tarefas.dat</code>. As iguais não se repetem, e nenhuma é apagada. Se uma tarefa estiver diferente no arquivo, o aplicativo pergunta qual versão fica. Nenhuma conta, autorização ou evento do Google entra no arquivo exportado.</p>
         <h3>O que fica fora dessa pasta</h3>
-        <p>O conteúdo das notificações também fica gravado: o Windows o guarda em um arquivo dele, no seu usuário, e é ele que decide quando apagar esse registro.</p>
-        <p>Se você ligar <strong>Iniciar com o Windows</strong>, que vem desligado, o aplicativo registra isso no Windows. A versão em <code>.zip</code> também registra o nome e o ícone do KronoDay, para poder mostrar notificações.</p>
+        <p>O conteúdo das notificações, de eventos e de tarefas, também fica gravado: o Windows o guarda em um arquivo dele, no seu usuário, e é ele que decide quando apagar esse registro.</p>
+        <p>Se você ligar <strong>Iniciar com o Windows</strong>, que vem desligado, o aplicativo registra isso no Windows. Ele passa a abrir junto com o computador, só com o ícone ao lado do relógio, e já lê as agendas.</p>
+        <p>A versão em <code>.zip</code> também registra no Windows o nome e o ícone do KronoDay, para poder mostrar notificações. Esse registro não tem dados das suas contas nem das suas tarefas e pode continuar no Windows depois que você apagar a pasta.</p>
+        <p>O atalho de teclado que abre um evento novo funciona em qualquer programa porque o Windows avisa o KronoDay quando você usa essa combinação. O aplicativo não lê o que você digita em outros programas.</p>
         <p>O que você copia vai para a área de transferência do Windows, como em qualquer programa, e pode ficar no histórico dela se você tiver ligado esse recurso.</p>
         <hr />
 
@@ -171,7 +174,7 @@
 
         <h2>7. Como apagar os dados e retirar o acesso</h2>
         <ul>
-        <li><strong>Uma conta:</strong> no KronoDay, abra as opções da conta e escolha <strong>Desconectar</strong>. O acesso e os eventos guardados dessa conta são apagados do computador na hora, e o aplicativo pede ao Google que revogue o acesso. Seus eventos continuam no Google Agenda, e suas tarefas continuam no aplicativo, porque não pertencem a nenhuma conta. Se você usa a versão da Microsoft Store e a versão em <code>.zip</code>, desconecte a conta nas duas.</li>
+        <li><strong>Uma conta:</strong> no KronoDay, abra as opções da conta e escolha <strong>Desconectar</strong>. O acesso e os eventos guardados dessa conta são apagados do computador na hora, os avisos dela saem da central de notificações e o aplicativo pede ao Google que revogue o acesso. Seus eventos continuam no Google Agenda, e suas tarefas continuam no aplicativo, porque não pertencem a nenhuma conta. Se você usa a versão da Microsoft Store e a versão em <code>.zip</code>, desconecte a conta nas duas.</li>
         <li><strong>Pelo Google:</strong> remova o KronoDay em <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">myaccount.google.com/connections</a>. O aplicativo deixa de conseguir acessar a conta, mas <strong>os eventos que já guardou continuam no computador</strong> até você desconectar a conta também no KronoDay.</li>
         <li><strong>Uma tarefa:</strong> exclua a tarefa no KronoDay. Ela sai do arquivo <code>tarefas.dat</code> na hora, e você tem até 15 segundos para desfazer.</li>
         <li><strong>Tudo:</strong> desconecte as contas, desligue <strong>Iniciar com o Windows</strong> e use <strong>Sair</strong> no menu do ícone ao lado do relógio. Se você instalou pela Microsoft Store, desinstale o KronoDay, e o Windows apaga a pasta dele. Se você já usou a versão em <code>.zip</code> neste computador, apague também a pasta <code>%LOCALAPPDATA%\KronoDay</code>, que a desinstalação não remove. Isso apaga todas as suas tarefas. Só voltam as que você tiver exportado.</li>
