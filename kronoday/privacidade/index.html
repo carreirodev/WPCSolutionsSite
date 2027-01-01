@@ -71,7 +71,7 @@
         <li>O KronoDay troca dados <strong>somente entre o seu computador e o Google</strong>. A WPC Solutions não tem servidor nesse caminho e não recebe seus dados.</li>
         <li>O aplicativo lê suas agendas e seus eventos. Ele só cria, altera ou exclui um evento, ou responde a um convite, <strong>depois de um clique seu</strong>.</li>
         <li>O aplicativo não tem anúncios, estatísticas de uso nem telemetria. Seus dados não são vendidos nem compartilhados.</li>
-        <li>O que o aplicativo guarda fica só no seu computador. O acesso às contas e as suas tarefas são criptografados pelo Windows.</li>
+        <li>O que o aplicativo guarda fica só no seu computador. O acesso às contas e as suas tarefas são criptografados pelo Windows. O arquivo de tarefas que você exporta não é.</li>
         <li>Você pode desconectar uma conta a qualquer momento, no aplicativo ou no Google.</li>
         </ul>
         <hr />
@@ -135,7 +135,9 @@
         <li><strong><code>erro.log</code></strong>: detalhes técnicos da última falha inesperada do aplicativo. Não é criptografado e não é enviado a ninguém.</li>
         </ul>
         <p>Se <code>contas.dat</code> ou <code>tarefas.dat</code> não puder ser lido, o aplicativo começa um arquivo novo e guarda ao lado uma cópia do antigo, como estava, com a data e a hora no nome: por exemplo, <code>tarefas.dat.ilegivel-20270115-093000</code>. Cada falha gera uma cópia. No caso das tarefas, ele também avisa.</p>
-        <p>As tarefas <strong>não vão para o Google nem para nenhum outro lugar</strong> e não pertencem a nenhuma conta: você pode usá-las sem conectar nenhuma. Elas não têm cópia de segurança: se o arquivo se perder, não há como recuperá-las.</p>
+        <p>O aplicativo <strong>não envia as tarefas para o Google nem para nenhum outro lugar</strong>. Elas não pertencem a nenhuma conta, e você pode usá-las sem conectar nenhuma. O KronoDay não faz cópia de segurança delas: se o arquivo se perder, só dá para recuperar as tarefas que você tiver exportado.</p>
+        <p><strong>Exportar tarefas</strong> cria um arquivo <code>.json</code> onde você escolher, com o título, o dia, a hora, as notas e o dia de conclusão de todas elas. Esse arquivo <strong>não é criptografado</strong>: quem abrir consegue ler. O aplicativo avisa isso depois de salvar. O KronoDay não envia o arquivo, não guarda onde ele ficou e não o apaga. Se você salvar em uma pasta sincronizada, como a do OneDrive ou a do Google Drive, esse serviço também recebe uma cópia.</p>
+        <p><strong>Importar tarefas</strong> lê um arquivo desses só quando você o escolhe e grava as tarefas em <code>tarefas.dat</code>. Nenhuma conta, autorização ou evento do Google entra no arquivo exportado.</p>
         <p>Na versão atual, agendas e eventos, inclusive os detalhes listados na seção 2, ficam <strong>apenas na memória</strong> enquanto o aplicativo está aberto e somem quando você o fecha.</p>
         <p>O que você copia vai para a área de transferência do Windows, como em qualquer programa, e pode ficar no histórico dela se você tiver ligado esse recurso.</p>
         <p>Quando o uso sem internet chegar, o KronoDay vai guardar nessa mesma pasta os eventos que já carregou. Eles vão ficar <strong>só no seu computador</strong> e serão apagados quando você desconectar a conta.</p>
@@ -158,7 +160,8 @@
         <li><strong>Uma conta:</strong> no KronoDay, abra as opções da conta e escolha <strong>Desconectar</strong>. O acesso é apagado do computador e o aplicativo pede ao Google que o revogue. Seus eventos continuam no Google Agenda, e suas tarefas continuam no aplicativo, porque não pertencem a nenhuma conta.</li>
         <li><strong>Pelo Google:</strong> remova o KronoDay em <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">myaccount.google.com/connections</a>. O aplicativo deixa de conseguir acessar a conta.</li>
         <li><strong>Uma tarefa:</strong> exclua a tarefa no KronoDay. Ela sai do arquivo <code>tarefas.dat</code> na hora, e você tem até 15 segundos para desfazer.</li>
-        <li><strong>Tudo:</strong> desconecte as contas, feche o aplicativo e apague a pasta <code>%LOCALAPPDATA%\KronoDay</code>. Isso apaga também todas as suas tarefas, sem volta.</li>
+        <li><strong>Tudo:</strong> desconecte as contas, feche o aplicativo e apague a pasta <code>%LOCALAPPDATA%\KronoDay</code>. Isso apaga também todas as suas tarefas. Só voltam as que você tiver exportado.</li>
+        <li><strong>Tarefas exportadas:</strong> apague os arquivos <code>.json</code> nos lugares onde você os salvou. O KronoDay não sabe onde eles estão.</li>
         </ul>
         <p>As cópias de arquivos que não puderam ser lidos (seção 4) só saem do computador quando você as apaga ou apaga a pasta. Desconectar uma conta não as remove. Uma cópia de <code>contas.dat</code> pode conter um acesso antigo: para anulá-lo, remova o KronoDay também pelo Google.</p>
         <p>Não temos cópia de nada disso.</p>
