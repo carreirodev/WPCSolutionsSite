@@ -63,7 +63,7 @@ function criar(tag, classe, texto) {
 // ---------- o canto do Windows ----------
 {
   const agora = new Date();
-  porId("fundo").textContent = agora.getDate();
+  porId("fundo").textContent = porId("dia-no-icone").textContent = agora.getDate();
   porId("data-da-barra").textContent = formato({ day: "2-digit", month: "2-digit", year: "numeric" })(agora);
 }
 

@@ -184,8 +184,8 @@
           <div class="fala">
             <h2>Fechou a janela? Ele continua avisando.</h2>
             <p>
-              O KronoDay fica ao lado do relógio do Windows. Para encerrar de vez, use Sair no menu do
-              ícone.
+              O KronoDay fica ao lado do relógio do Windows, com o dia de hoje no ícone. Para encerrar de
+              vez, use Sair no menu dele.
             </p>
             <dl>
               <div>
@@ -227,7 +227,14 @@
         <div class="tarefas-do-windows" aria-hidden="true">
           <div class="miolo">
             <i></i>
-            <img src="assets/icon.svg" alt="" width="24" height="24" />
+            <svg viewBox="0 0 64 64" width="26" height="26">
+              <rect x="6" y="10" width="52" height="50" rx="8" fill="#8e171b" />
+              <rect x="6" y="6" width="52" height="50" rx="8" fill="#fff" />
+              <path d="M14 6h36a8 8 0 0 1 8 8v8H6v-8a8 8 0 0 1 8-8z" fill="#c9282d" />
+              <circle cx="21" cy="14" r="3" fill="#fff" />
+              <circle cx="43" cy="14" r="3" fill="#fff" />
+              <text id="dia-no-icone" x="32" y="51" text-anchor="middle">31</text>
+            </svg>
             <p>08:50<br /><span id="data-da-barra">31/12/2026</span></p>
           </div>
         </div>

@@ -383,13 +383,14 @@ div.item { flex-direction: row; align-items: center; gap: 5px; }
 .tarefas-do-windows { position: relative; border-bottom: 1px solid var(--traco); background: #e6e8ec; color: #1b1d21; }
 .tarefas-do-windows .miolo { display: flex; align-items: center; gap: 16px; height: 52px; }
 .tarefas-do-windows i { flex: 1; }
-.tarefas-do-windows img { box-sizing: content-box; padding: 6px; border-radius: 5px; background: #fff; }
+.tarefas-do-windows svg { box-sizing: content-box; padding: 6px; border-radius: 5px; background: #fff; }
+.tarefas-do-windows text { fill: #1b1d21; font: 700 32px/1 Inter, "Segoe UI", Arial, sans-serif; letter-spacing: -1px; }
 .tarefas-do-windows p { font-size: 12.5px; line-height: 1.35; text-align: right; font-variant-numeric: tabular-nums; }
 @media (prefers-color-scheme: dark) {
   .canto { --painel-windows: #2b2c30; --tinta-windows: #fff; --apagado-windows: #c3c6cc; --traco-windows: #45474d; }
   .toast .entrar { background: #3a3c41; }
   .tarefas-do-windows { background: #1f2023; color: #fff; }
-  .tarefas-do-windows img { background: #3a3c41; }
+  .tarefas-do-windows svg { background: #3a3c41; }
 }
 
 /* ---------- dados ---------- */
