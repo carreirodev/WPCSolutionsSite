@@ -6,7 +6,7 @@
     <title>KronoDay | Várias contas do Google Agenda na mesma semana</title>
     <meta
       name="description"
-      content="KronoDay é uma agenda gratuita para Windows que reúne várias contas do Google Agenda na mesma semana. Os dados trafegam direto entre o Google e o seu computador."
+      content="KronoDay é uma agenda gratuita para Windows que reúne várias contas do Google Agenda e as suas tarefas, avisa antes dos compromissos e abre sem internet."
     />
     <meta name="theme-color" content="#c9282d" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#a01c21" media="(prefers-color-scheme: dark)" />
@@ -24,7 +24,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
     <link rel="preload" as="font" type="font/woff2" href="assets/archivo.woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=2" />
   </head>
   <body>
     <a class="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -43,8 +43,9 @@
           KronoDay
         </a>
         <ul>
-          <li class="so-largo"><a href="#semana">A semana</a></li>
+          <li class="so-largo"><a href="#semana">O app</a></li>
           <li class="so-largo"><a href="#recursos">O que já faz</a></li>
+          <li class="so-largo"><a href="#avisos">Avisos</a></li>
           <li class="so-largo"><a href="#dados">Seus dados</a></li>
           <li><a href="privacidade/">Privacidade</a></li>
         </ul>
@@ -57,11 +58,11 @@
           <div class="chamada">
             <h1>Todas as suas agendas numa folha só.</h1>
             <p>
-              O KronoDay é uma agenda para Windows que reúne várias contas do Google Agenda na mesma
-              semana: a da empresa, a pessoal e as outras que você tiver.
+              O KronoDay é uma agenda para Windows que reúne várias contas do Google Agenda e as suas
+              tarefas. Ele avisa antes dos compromissos e abre até sem internet.
             </p>
             <div class="acoes">
-              <a class="botao cheio" href="#semana">Ver a semana</a>
+              <a class="botao cheio" href="#semana">Experimentar</a>
               <a class="botao" href="#dados">O que ele acessa</a>
             </div>
             <p class="situacao">Gratuito. Em desenvolvimento, ainda sem download público.</p>
@@ -85,14 +86,14 @@
         </div>
       </section>
 
-      <section class="semana" id="semana" aria-label="Semana de exemplo">
+      <section class="semana" id="semana" aria-label="O app com contas de exemplo">
         <div class="miolo">
           <noscript>
             <img
               src="assets/semana.png"
               alt="Tela do KronoDay com a semana de duas contas fictícias"
-              width="701"
-              height="453"
+              width="1200"
+              height="784"
             />
           </noscript>
           <div class="janela" id="janela" hidden>
@@ -102,20 +103,24 @@
             <div class="app">
               <div class="lateral" id="lateral"></div>
               <div class="principal">
-                <div class="controles">
+                <div class="controles" id="controles">
                   <button type="button" data-ir="0">Hoje</button>
-                  <button type="button" data-ir="-1" aria-label="Semana anterior">‹</button>
-                  <button type="button" data-ir="1" aria-label="Próxima semana">›</button>
+                  <button type="button" data-ir="-1" aria-label="Anterior">‹</button>
+                  <button type="button" data-ir="1" aria-label="Próximo">›</button>
                   <strong id="periodo" aria-live="polite"></strong>
+                  <div class="visoes" id="visoes" role="group" aria-label="Visão"></div>
                 </div>
+                <p class="atraso" id="atraso" role="status" hidden></p>
                 <div class="grade" id="grade"></div>
+                <div class="ajustes" id="ajustes" hidden></div>
               </div>
             </div>
           </div>
           <p class="legenda">
-            Reprodução da tela do app com contas fictícias. Desmarque as agendas na lateral: o almoço de
-            quarta está nas duas contas e aparece uma vez só.
+            Reprodução do app com contas fictícias. Troque a visão, conclua uma tarefa ou escolha as
+            agendas em Configurações: o almoço de quarta está nas duas contas e aparece uma vez só.
           </p>
+          <p class="rede"><button type="button" id="rede" hidden>Desligar a internet</button></p>
         </div>
       </section>
 
@@ -133,33 +138,110 @@
             <article class="ev azul">
               <h3>Várias contas do Google, juntas</h3>
               <p>
-                Conecte a da empresa e a pessoal sem sair de nenhuma das duas. Você escolhe qual é a
-                principal, e ela vem primeiro.
+                Conecte a da empresa e a pessoal sem sair de nenhuma das duas e ligue só as agendas que
+                interessam. O convite que chegou nas duas aparece uma vez.
               </p>
             </article>
             <article class="ev roxo">
-              <h3>Convite repetido aparece uma vez</h3>
-              <p>Se ele chegou em duas contas, você vê um só.</p>
-            </article>
-            <article class="ev verde">
               <h3>Reunião a um clique</h3>
               <p>Links do Meet, Zoom, Teams e Webex viram um botão no evento.</p>
             </article>
+            <article class="ev tarefa-ev">
+              <h3>Tarefas ao lado dos eventos</h3>
+              <p>
+                A que atrasa passa para hoje até você concluir. Elas ficam só no seu PC, e você pode
+                levar todas para outro em um arquivo.
+              </p>
+            </article>
             <article class="ev vermelho">
-              <h3>Só as agendas que interessam</h3>
-              <p>Ligue e desligue cada uma. O app lembra da escolha na próxima vez.</p>
+              <h3>Dia, semana, mês, ano ou agenda</h3>
+              <p>
+                Troque de visão com uma letra: D, W, M, Y ou A. Com o Windows configurado para o Brasil, os
+                feriados nacionais já vêm marcados. Se você usa a agenda de feriados do Google, valem os
+                dela. A busca procura nas contas e nas tarefas e
+                mostra primeiro o que ainda vai acontecer.
+              </p>
             </article>
             <article class="ev grafite">
-              <h3>Uma conta com problema não derruba as outras</h3>
+              <h3>Abre sem internet</h3>
               <p>
-                O aviso aparece só nela e, se o acesso expirou, com o botão para reconectar. O resto da
-                semana continua na tela.
+                Você vê os eventos como estavam na última leitura e continua usando as tarefas. Para
+                criar ou mudar um evento, precisa de conexão.
               </p>
+            </article>
+            <article class="ev verde">
+              <h3>Uma conta com problema não derruba as outras</h3>
+              <p>O aviso diz qual é, com o botão para reconectar se o acesso expirou.</p>
             </article>
             <article class="ev contorno">
               <h3>Feito para Windows</h3>
               <p>Aplicativo nativo, em C# e WinUI 3. Não é um site dentro de uma janela.</p>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="avisos" id="avisos">
+        <p class="fundo" id="fundo" aria-hidden="true">31</p>
+        <div class="miolo">
+          <div class="fala">
+            <h2>Fechou a janela? Ele continua avisando.</h2>
+            <p>
+              O KronoDay fica ao lado do relógio do Windows, com o dia de hoje no ícone. Para encerrar de
+              vez, use Sair no menu dele.
+            </p>
+            <dl>
+              <div>
+                <dt>Um clique no ícone</dt>
+                <dd>
+                  Abre a janela compacta, com o mês e os próximos compromissos e tarefas. Escolha um dia
+                  para a lista começar nele. O segundo clique no ícone abre o KronoDay inteiro.
+                </dd>
+              </div>
+              <div>
+                <dt>Os alertas do seu Google</dt>
+                <dd>
+                  Uma notificação em cada alerta, até 5 por compromisso, com o botão para entrar na
+                  reunião. Eles ficam no Google: o que você muda aqui vale também no celular.
+                </dd>
+              </div>
+              <div>
+                <dt><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>K</kbd></dt>
+                <dd>Abre um evento novo de qualquer programa. Dá para trocar o atalho.</dd>
+              </div>
+              <div>
+                <dt>Iniciar com o Windows</dt>
+                <dd>Vem desligado. Se você ligar, ele abre só com o ícone.</dd>
+              </div>
+            </dl>
+          </div>
+          <div
+            class="canto"
+            id="canto"
+            role="img"
+            aria-label="Canto da tela do Windows, com a notificação da Reunião de equipe, das 9 às 10 horas, e o botão Entrar no Google Meet."
+          >
+            <div class="toast">
+              <p class="de"><img src="assets/icon.svg" alt="" width="18" height="18" />KronoDay</p>
+              <p><b>Reunião de equipe</b></p>
+              <p>09:00 às 10:00</p>
+              <p class="entrar">Entrar no Google Meet</p>
+            </div>
+            <div class="compacta" id="compacta" hidden></div>
+          </div>
+        </div>
+        <div class="tarefas-do-windows" aria-hidden="true">
+          <div class="miolo">
+            <i></i>
+            <svg viewBox="0 0 64 64" width="26" height="26">
+              <rect x="6" y="10" width="52" height="50" rx="8" fill="#8e171b" />
+              <rect x="6" y="6" width="52" height="50" rx="8" fill="#fff" />
+              <path d="M14 6h36a8 8 0 0 1 8 8v8H6v-8a8 8 0 0 1 8-8z" fill="#c9282d" />
+              <circle cx="21" cy="14" r="3" fill="#fff" />
+              <circle cx="43" cy="14" r="3" fill="#fff" />
+              <text id="dia-no-icone" x="32" y="51" text-anchor="middle">31</text>
+            </svg>
+            <p>08:50<br /><span id="data-da-barra">31/12/2026</span></p>
           </div>
         </div>
       </section>
@@ -183,20 +265,22 @@
           <h3>As duas permissões que ele pede</h3>
           <dl>
             <div>
-              <dt>Ver a lista das suas agendas</dt>
+              <dt>Ver a lista das suas agendas e mudar os alertas padrão</dt>
               <dd>
-                Para mostrar nome e cor de cada agenda na lateral e deixar você escolher quais aparecem.
-                O e-mail da conta também vem daqui.
-                <code>calendar.calendarlist.readonly</code>
+                Para mostrar nome e cor de cada agenda, deixar você escolher quais aparecem e mudar os
+                alertas padrão das suas. O e-mail da conta também vem daqui. A tela do Google fala em
+                adicionar e remover agendas, mas o KronoDay não faz isso.
+                <code>calendar.calendarlist</code>
               </dd>
             </div>
             <div>
               <dt>Ver e editar eventos</dt>
               <dd>
-                Para montar a semana com título, horário, local, sua resposta e o link da reunião, e para
+                Para montar a agenda com título, horário, local, sua resposta e o link da reunião, e para
                 mostrar os detalhes do evento que você abre: notas, convidados, quem organiza, anexos e
-                dados da reunião. Também para criar, alterar e excluir eventos e responder convites,
-                sempre depois de um clique seu. Nada muda sozinho.
+                dados da reunião. Também para criar, alterar e excluir eventos, mudar os alertas deles e responder convites,
+                sempre depois de um clique seu, para avisar dos compromissos e para abrir a agenda sem
+                internet.
                 <code>calendar.events</code>
               </dd>
             </div>
@@ -208,12 +292,12 @@
               do Google.
             </li>
             <li>
-              <strong>O acesso fica guardado no seu PC.</strong> Ele é criptografado pelo Windows para o
-              seu usuário.
+              <strong>O que ele guarda fica no seu PC.</strong> O acesso às contas, os eventos já carregados e
+              as tarefas são criptografados pelo Windows para o seu usuário.
             </li>
             <li>
-              <strong>O app não tem anúncios nem telemetria.</strong> Desconectar uma conta apaga o acesso dela do
-              computador e pede ao Google para revogá-lo.
+              <strong>O app não tem anúncios nem telemetria.</strong> Desconectar uma conta apaga do computador o
+              acesso e os eventos dela e pede ao Google para revogar o acesso.
             </li>
           </ul>
           <p class="mais"><a href="privacidade/">Ler a política de privacidade</a></p>
@@ -239,6 +323,6 @@
       </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=2"></script>
   </body>
 </html>
