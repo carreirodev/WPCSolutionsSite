@@ -103,7 +103,7 @@
             <div class="app">
               <div class="lateral" id="lateral"></div>
               <div class="principal">
-                <div class="controles">
+                <div class="controles" id="controles">
                   <button type="button" data-ir="0">Hoje</button>
                   <button type="button" data-ir="-1" aria-label="Anterior">‹</button>
                   <button type="button" data-ir="1" aria-label="Próximo">›</button>
@@ -112,12 +112,13 @@
                 </div>
                 <p class="atraso" id="atraso" role="status" hidden></p>
                 <div class="grade" id="grade"></div>
+                <div class="ajustes" id="ajustes" hidden></div>
               </div>
             </div>
           </div>
           <p class="legenda">
-            Reprodução do app com contas fictícias. Troque a visão, conclua uma tarefa ou desmarque uma
-            agenda: o almoço de quarta está nas duas contas e aparece uma vez só.
+            Reprodução do app com contas fictícias. Troque a visão, conclua uma tarefa ou escolha as
+            agendas em Configurações: o almoço de quarta está nas duas contas e aparece uma vez só.
           </p>
           <p class="rede"><button type="button" id="rede" hidden>Desligar a internet</button></p>
         </div>
@@ -169,7 +170,7 @@
             </article>
             <article class="ev verde">
               <h3>Uma conta com problema não derruba as outras</h3>
-              <p>O aviso aparece só nela, com o botão para reconectar se o acesso expirou.</p>
+              <p>O aviso diz qual é, com o botão para reconectar se o acesso expirou.</p>
             </article>
             <article class="ev contorno">
               <h3>Feito para Windows</h3>
@@ -192,8 +193,8 @@
               <div>
                 <dt>Um clique no ícone</dt>
                 <dd>
-                  Abre a janela compacta, com o mês e os próximos 5 compromissos. Você escolhe quantos
-                  aparecem, de 1 a 10. O segundo clique abre o KronoDay inteiro.
+                  Abre a janela compacta, com o mês e os próximos compromissos e tarefas. Escolha um dia
+                  para a lista começar nele. O segundo clique no ícone abre o KronoDay inteiro.
                 </dd>
               </div>
               <div>
@@ -265,7 +266,7 @@
             <div>
               <dt>Ver a lista das suas agendas</dt>
               <dd>
-                Para mostrar nome e cor de cada agenda na lateral e deixar você escolher quais aparecem.
+                Para mostrar nome e cor de cada agenda e deixar você escolher quais aparecem.
                 O e-mail da conta também vem daqui.
                 <code>calendar.calendarlist.readonly</code>
               </dd>

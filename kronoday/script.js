@@ -128,6 +128,7 @@ function criar(tag, classe, texto) {
   const estreita = matchMedia("(max-width: 620px)");
   const abertaEm = new Date();
   let visao = "Semana", data = hoje(), semRede = false;
+  let escolhido = null, mesDoMini = hoje(), quantos = 5, ajustando = false;
 
   const agendas = contas.flatMap((c) => c.agendas.map((a) => ({ ...a, conta: c })));
   const agenda = (id) => agendas.find((a) => a.id === id);
@@ -193,6 +194,66 @@ function criar(tag, classe, texto) {
   function quando(e) {
     if (e.hora === null) return e.dias > 1 ? `${diaInteiro(e.inicio)} a ${diaInteiro(somar(e.inicio, e.dias - 1))}` : diaInteiro(e.inicio);
     return `${diaInteiro(e.inicio)}, ${relogio(e.hora)}${e.tarefa ? "" : ` às ${relogio(e.hora + e.dura)}`}`;
+  }
+
+  function nomeDoDia(d) {
+    const falta = Math.round((d - hoje()) / 864e5);
+    return maiuscula(`${falta === 0 ? "hoje, " : falta === 1 ? "amanhã, " : ""}${diaInteiro(d)}`);
+  }
+
+  // ---------- os próximos compromissos e tarefas, na lateral e na janela compacta ----------
+  /** A partir de agora ou do dia escolhido, que aparece inteiro. As tarefas sem hora ficam no fim do dia, e as atrasadas, no topo, sem contar no limite. */
+  function proximos(limite, agora, dia, lista) {
+    const desde = dia ?? hoje();
+    const em = (e) => (e.inicio < desde ? desde : e.inicio);
+    const passou = (e) => e.hora !== null && (e.inicio < hoje() || (igual(e.inicio, hoje()) && e.hora + e.dura <= agora));
+    const ordem = (e) => (e.tarefa?.dia < hoje() ? 0 : e.tarefa && (e.hora === null || passou(e)) ? 3 : e.hora === null ? 1 : 2);
+    const linhas = [];
+    let contados = 0;
+    for (const e of lista
+      .filter((x) => somar(x.inicio, x.dias) > desde && !x.feriado && x.resposta !== "recusado" && !x.tarefa?.feita && (x.tarefa || dia || !passou(x)))
+      .sort((a, b) => em(a) - em(b) || ordem(a) - ordem(b) || a.hora - b.hora)) {
+      if (contados >= limite && !(dia && igual(em(e), dia))) break;
+      linhas.push({ e, d: em(e) });
+      if (ordem(e)) contados++;
+    }
+    return linhas;
+  }
+  /** `aoClicar` falta quando a lista é só um desenho. */
+  function listar(linhas, agora, dia, aoClicar) {
+    const lista = criar("div", "proximos");
+    const titulo = (d) => criar("h3", folga(d) ? "dom" : "", nomeDoDia(d) + (feriado(d) ? `, ${feriado(d).nome}` : ""));
+    if (dia && !linhas.some((l) => igual(l.d, dia))) lista.append(titulo(dia), criar("p", "", "Nada marcado."));
+    else if (!linhas.length) lista.append(criar("p", "", "Nada marcado."));
+    linhas.forEach(({ e, d }, i) => {
+      if (!i || !igual(d, linhas[i - 1].d)) lista.append(titulo(d));
+      const ate = somar(e.inicio, e.dias - 1), horas = e.hora === null ? "" : `${relogio(e.hora)} às ${relogio(e.hora + e.dura)}`;
+      const atrasada = e.tarefa?.dia < hoje();
+      const texto = atrasada ? situacao(e.tarefa)
+        : e.tarefa ? (horas ? `Tarefa, ${relogio(e.hora)}` : "Tarefa")
+        : !horas ? (ate > d ? `O dia todo, até ${diaMes(ate)}` : "O dia todo")
+        : igual(d, hoje()) && e.hora <= agora && e.hora + e.dura > agora ? `Agora, até ${relogio(e.hora + e.dura)}` : horas;
+      const onde = `${texto}${e.resposta === "pendente" ? ", sem resposta" : ""}${e.local ? `, ${e.local}` : ""}`;
+      const textos = [criar("b", "", e.titulo), criar("span", atrasada ? "atrasada" : "", onde)];
+      const linha = aoClicar ? botao("linha", (este) => aoClicar(e, este), ...textos) : criar("div", "linha");
+      if (!aoClicar) linha.append(...textos);
+      else linha.setAttribute("aria-label", `${e.titulo}, ${onde}`);
+      linha.style.setProperty("--cor", agenda(e.agenda).cor);
+      if (e.video) linha.append(icone("M3 6h9v8H3zM12 9l5-3v8l-5-3"));
+      lista.append(linha);
+    });
+    return lista;
+  }
+  function icone(...tracos) {
+    const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", "0 0 20 20");
+    s.setAttribute("aria-hidden", "true");
+    for (const d of tracos) {
+      const p = document.createElementNS(s.namespaceURI, "path");
+      p.setAttribute("d", d);
+      s.append(p);
+    }
+    return s;
   }
 
   // Eventos que se cruzam dividem a largura do dia.
@@ -391,8 +452,7 @@ function criar(tag, classe, texto) {
     for (let i = 0; i < DIAS; i++) {
       const d = somar(data, i), doDia = noDia(lista, d);
       if (!doDia.length && i) continue;
-      const falta = Math.round((d - hoje()) / 864e5);
-      rolo.append(criar("h3", folga(d) ? "dom" : "", maiuscula(`${falta === 0 ? "hoje, " : falta === 1 ? "amanhã, " : ""}${diaInteiro(d)}`)));
+      rolo.append(criar("h3", folga(d) ? "dom" : "", nomeDoDia(d)));
       if (!doDia.length) rolo.append(criar("p", "", "Nada marcado"));
       for (const e of doDia) {
         const linha = criar("div", `marcado ${e.resposta ?? ""} ${e.tarefa?.feita ? "feita" : ""}`), textos = criar("div");
@@ -421,7 +481,7 @@ function criar(tag, classe, texto) {
   }
 
   // ---------- a lateral ----------
-  const folhaDoDia = criar("div", "folha-do-dia"), lugarDoMini = criar("div", "lugar-do-mini");
+  const folhaDoDia = criar("div", "folha-do-dia"), lugarDoMini = criar("div", "lugar-do-mini"), nomeDoMini = criar("p"), rolagem = criar("div", "rolagem");
   function lateral() {
     const agora = new Date(), h = agora.getHours() + agora.getMinutes() / 60;
     const proximo = compromissos(hoje(), somar(hoje(), 7))
@@ -440,16 +500,106 @@ function criar(tag, classe, texto) {
     corpo.append(criar("strong", "", agora.getDate()), textos);
     folhaDoDia.replaceChildren(criar("p", "", mesAno(agora)), corpo);
 
-    const primeiro = mes1(data), de = domingo(primeiro);
-    const lista = compromissos(de, somar(de, 42)).filter((e) => !e.tarefa && !e.feriado);
-    const m = miniatura(primeiro, (d) => {
-      const b = botao("", () => ir(d), String(d.getDate()));
-      b.dataset.n = Math.min(3, noDia(lista, d).length);
-      b.tabIndex = -1; // pelo teclado, os botões de cima já andam pelos dias
+    const marcado = visao === "Dia" ? data : escolhido, dia = marcado && !igual(marcado, hoje()) ? marcado : null;
+    const desde = dia ?? hoje();
+    nomeDoMini.textContent = mesAno(mesDoMini);
+    lugarDoMini.querySelector(".mini")?.remove();
+    lugarDoMini.append(comPontos(mes1(mesDoMini), dia, (d) => {
+      const b = botao("", () => ir(d, visao, d), String(d.getDate()));
+      b.tabIndex = -1; // pelo teclado, a visão Dia e os botões de cima fazem o mesmo
       b.setAttribute("aria-label", diaInteiro(d));
       return b;
+    }));
+    rolagem.replaceChildren(listar(proximos(quantos, h, dia, compromissos(desde, mes1(desde, 2))), h, dia, (e, este) => {
+      ajustar(false);
+      abrir(e, este);
+    }));
+  }
+  /** O mês com até três pontos por dia, um para cada evento. */
+  function comPontos(primeiro, dia, celula) {
+    const de = domingo(primeiro), lista = compromissos(de, somar(de, 42)).filter((e) => !e.tarefa && !e.feriado);
+    return miniatura(primeiro, (d) => {
+      const c = celula(d);
+      c.dataset.n = Math.min(3, noDia(lista, d).length);
+      if (dia && igual(d, dia)) c.dataset.escolhido = "";
+      return c;
     });
-    lugarDoMini.replaceChildren(criar("p", "", mesAno(data)), m);
+  }
+
+  // ---------- as configurações, no lugar da agenda ----------
+  const ajustes = porId("ajustes");
+  const engrenagem = botao("engrenagem", () => ajustar(!ajustando), icone("M3 6h7M14 6h3M3 14h3M10 14h7", "M12 4a2 2 0 1 0 0 4a2 2 0 1 0 0-4M8 12a2 2 0 1 0 0 4a2 2 0 1 0 0-4"), "Configurações");
+  const sair = botao("volta", () => {
+    ajustar(false);
+    engrenagem.focus({ preventScroll: true });
+  }, "←");
+  function ajustar(mostrar) {
+    if (mostrar === ajustando) return;
+    ajustando = mostrar;
+    fechar();
+    porId("controles").hidden = grade.hidden = mostrar;
+    ajustes.hidden = !mostrar;
+    engrenagem.setAttribute("aria-expanded", mostrar);
+    if (mostrar) sair.focus({ preventScroll: true });
+  }
+  function caixa(a, classe = "") {
+    const c = criar("input", classe);
+    c.type = "checkbox";
+    c.checked = a.ligada;
+    c.style.setProperty("--cor", a.cor);
+    c.addEventListener("change", () => {
+      a.ligada = c.checked;
+      desenhar();
+    });
+    return c;
+  }
+  function montarAjustes() {
+    const cartao = (...linhas) => {
+      const c = criar("div", "ajuste");
+      c.append(...linhas);
+      return c;
+    };
+    const linha = (nome, nota, controle) => {
+      const l = criar("label"), textos = criar("span");
+      textos.append(criar("b", "", nome), criar("small", "", nota));
+      l.append(textos, controle);
+      return l;
+    };
+    const daConta = (c) => {
+      const grupo = criar("fieldset", "ajuste"), nome = criar("legend"), letra = criar("i", "", c.email[0].toUpperCase()), caixas = criar("div", "caixas");
+      const dela = agendas.filter((a) => a.conta === c);
+      letra.style.background = dela[0].cor;
+      letra.setAttribute("aria-hidden", "true");
+      nome.append(letra, criar("b", "", c.email));
+      if (c.principal) nome.append(criar("small", "", "Principal"));
+      for (const a of dela) {
+        const l = criar("label");
+        l.append(caixa(a), a.nome);
+        caixas.append(l);
+      }
+      grupo.append(nome, caixas);
+      return grupo;
+    };
+    const chave = (id) => {
+      const c = caixa(agenda(id), "chave");
+      c.setAttribute("role", "switch");
+      return c;
+    };
+    const numero = criar("select");
+    for (let i = 1; i <= 10; i++) numero.append(new Option(i, i, false, i === quantos));
+    numero.addEventListener("change", () => {
+      quantos = Number(numero.value);
+      desenhar();
+    });
+    const topo = criar("div", "cabeca");
+    sair.setAttribute("aria-label", "Voltar para a agenda");
+    topo.append(sair, criar("h3", "", "Configurações"));
+    ajustes.append(
+      topo,
+      criar("h4", "", "Contas e agendas"), ...contas.filter((c) => c.email).map(daConta),
+      criar("h4", "", "Compromissos"), cartao(linha("Próximos compromissos", "Quantos aparecem na lateral e na janela compacta.", numero)),
+      criar("h4", "", "Tarefas e feriados"), cartao(linha("Mostrar tarefas", "Elas ficam só neste computador.", chave("tarefas")), linha("Feriados nacionais", "A lista do Brasil.", chave("feriados"))),
+    );
   }
 
   // ---------- desenho ----------
@@ -478,8 +628,11 @@ function criar(tag, classe, texto) {
     if (rolo) rolo.scrollTop = rolado;
     if (foco) [...grade.querySelectorAll("[aria-label]")].find((e) => e.getAttribute("aria-label") === foco)?.focus({ preventScroll: true });
   }
-  function ir(nova, outra = visao) {
-    (data = nova), (visao = outra);
+  function ir(nova, outra = visao, dia = null) {
+    data = mesDoMini = nova;
+    visao = outra;
+    escolhido = dia;
+    ajustar(false);
     desenhar();
   }
   function andar(passo) {
@@ -490,26 +643,26 @@ function criar(tag, classe, texto) {
     ir(somar(data, passo * (visao === "Dia" ? 1 : 7)));
   }
 
-  porId("lateral").append(folhaDoDia, lugarDoMini);
-  for (const c of contas) {
-    const grupo = criar("fieldset"), caixas = criar("div", "caixas");
-    const nome = criar("legend", c.email ? "" : "so-leitor", c.email ?? "Tarefas e feriados");
-    if (c.principal) nome.append(criar("small", "", "Conta principal"));
-    for (const a of agendas.filter((x) => x.conta === c)) {
-      const rotulo = criar("label"), caixa = criar("input"), cor = criar("i");
-      caixa.type = "checkbox";
-      caixa.id = `agenda-${a.id}`;
-      caixa.checked = a.ligada;
-      caixa.addEventListener("change", () => {
-        a.ligada = caixa.checked;
-        desenhar();
-      });
-      cor.style.setProperty("--cor", a.cor);
-      rotulo.append(caixa, cor, a.nome);
-      caixas.append(rotulo);
-    }
-    grupo.append(nome, caixas);
-    porId("lateral").append(grupo);
+  {
+    const topo = criar("div", "topo-do-mini"), pe = criar("div", "pe");
+    const seta = (passo, nome, sinal) => {
+      const b = botao("", () => {
+        mesDoMini = mes1(mesDoMini, passo);
+        lateral();
+      }, sinal);
+      b.setAttribute("aria-label", nome);
+      return b;
+    };
+    topo.append(nomeDoMini, seta(-1, "Mês anterior", "‹"), seta(1, "Próximo mês", "›"));
+    lugarDoMini.append(topo);
+    rolagem.tabIndex = 0;
+    rolagem.setAttribute("role", "region");
+    rolagem.setAttribute("aria-label", "Próximos compromissos");
+    engrenagem.setAttribute("aria-expanded", false);
+    engrenagem.setAttribute("aria-controls", "ajustes");
+    pe.append(engrenagem);
+    porId("lateral").append(folhaDoDia, lugarDoMini, rolagem, pe);
+    montarAjustes();
   }
   for (const v of VISOES) porId("visoes").append(botao("", () => ir(data, v), v));
   document.querySelectorAll("[data-ir]").forEach((b) =>
@@ -533,48 +686,14 @@ function criar(tag, classe, texto) {
 
   // ---------- a janela compacta, no canto do Windows: lá são sempre 08:50 de hoje ----------
   {
-    const QUANTOS = 5, AGORA = 8 + 50 / 60, de = domingo(mes1(hoje()));
-    const lista = compromissos(de, mes1(hoje(), 2)).filter((e) => !e.feriado);
+    const AGORA = 8 + 50 / 60, lista = compromissos(hoje(), mes1(hoje(), 2));
     const reuniao = { agenda: "empresa", titulo: "Reunião de equipe", inicio: hoje(), hora: 9, dura: 1, dias: 1, video: true };
     if (!noDia(lista, hoje()).some((e) => e.titulo === reuniao.titulo)) lista.push(reuniao); // a mesma da notificação
-    const dia = (e) => (e.inicio < hoje() ? hoje() : e.inicio);
-    const proximos = lista
-      .filter((e) => e.resposta !== "recusado" && !(e.tarefa && e.hora === null) && (somar(e.inicio, e.dias) > somar(hoje(), 1) || (noDia([e], hoje()).length && (e.hora === null || e.hora + e.dura > AGORA))))
-      .sort((a, b) => dia(a) - dia(b) || (a.hora ?? -1) - (b.hora ?? -1))
-      .slice(0, QUANTOS);
-
-    const desenho = (classe, d) => {
-      const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS(s.namespaceURI, "path");
-      s.setAttribute("viewBox", "0 0 20 20");
-      s.setAttribute("class", classe);
-      p.setAttribute("d", d);
-      s.append(p);
-      return s;
-    };
-    const faixa = criar("p", "", mesAno(hoje())), linhas = criar("div", "linhas");
-    faixa.append(desenho("", "M11.5 4H16v4.5M16 4l-5 5M8.5 16H4v-4.5M4 16l5-5"));
-    const eventos = lista.filter((e) => !e.tarefa);
-    const m = miniatura(mes1(hoje()), (d) => {
-      const c = criar("span", "", d.getDate());
-      c.dataset.n = Math.min(3, noDia(eventos, d).length);
-      return c;
-    });
-    let ultimo = 0;
-    for (const e of proximos) {
-      const d = dia(e), falta = Math.round((d - hoje()) / 864e5), ate = somar(e.inicio, e.dias - 1);
-      if (d.getTime() !== ultimo) linhas.append(criar("h3", folga(d) ? "dom" : "", maiuscula(`${falta === 0 ? "hoje, " : falta === 1 ? "amanhã, " : ""}${diaInteiro(d)}`)));
-      ultimo = d.getTime();
-      const quandoE = e.tarefa ? `Tarefa, ${relogio(e.hora)}` : e.hora !== null ? `${relogio(e.hora)} às ${relogio(e.hora + e.dura)}` : ate > d ? `O dia todo, até ${diaMes(ate)}` : "O dia todo";
-      const linha = criar("div"), textos = criar("div");
-      linha.style.setProperty("--cor", agenda(e.agenda).cor);
-      textos.append(criar("b", "", e.titulo), criar("span", "", `${quandoE}${e.resposta === "pendente" ? ", sem resposta" : ""}${e.local ? `, ${e.local}` : ""}`));
-      linha.append(textos);
-      if (e.video) linha.append(desenho("", "M3 6h9v8H3zM12 9l5-3v8l-5-3"));
-      linhas.append(linha);
-    }
-    porId("compacta").append(faixa, m, linhas);
+    const faixa = criar("p", "", mesAno(hoje()));
+    faixa.append(icone("M12 5l-5 5l5 5"), icone("M8 5l5 5l-5 5"), icone("M11.5 4H16v4.5M16 4l-5 5M8.5 16H4v-4.5M4 16l5-5"));
+    porId("compacta").append(faixa, comPontos(mes1(hoje()), null, (d) => criar("span", "", d.getDate())), listar(proximos(quantos, AGORA, null, lista), AGORA));
     porId("compacta").hidden = false;
     const canto = porId("canto");
-    canto.setAttribute("aria-label", `${canto.getAttribute("aria-label")} Abaixo dela, a janela compacta do KronoDay, com o mês de hoje e os próximos ${QUANTOS} compromissos.`);
+    canto.setAttribute("aria-label", `${canto.getAttribute("aria-label")} Abaixo dela, a janela compacta do KronoDay, com o mês de hoje e os próximos ${quantos} compromissos e tarefas.`);
   }
 }
