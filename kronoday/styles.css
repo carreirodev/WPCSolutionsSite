@@ -199,7 +199,7 @@ noscript img { margin-inline: auto; }
 
 /* as configurações, no lugar da agenda */
 .controles[hidden] { display: none; }
-.ajustes { min-height: 747px; padding: 16px clamp(16px, 6%, 64px) 28px; background: #f4f4f5; }
+.ajustes { min-height: 747px; padding: 16px clamp(16px, 6%, 64px) 16px; background: #f4f4f5; }
 .ajustes .cabeca { display: flex; align-items: center; gap: 8px; margin-left: -8px; }
 .ajustes .volta { width: 36px; height: 36px; border: 0; border-radius: 4px; background: none; font-size: 19px; }
 .ajustes .volta:hover { background: #e2e4e8; }
@@ -215,7 +215,17 @@ noscript img { margin-inline: auto; }
 .ajuste label { display: flex; align-items: center; gap: 10px; min-height: 36px; cursor: pointer; }
 .ajuste .caixas input { flex: none; width: 19px; height: 19px; accent-color: var(--cor); }
 .ajuste > label { justify-content: space-between; gap: 16px; min-height: 60px; padding: 9px 16px; }
-.ajuste > label + label { border-top: 1px solid var(--linha); }
+/* os alertas: uma linha por alerta, ao lado do nome */
+.ajuste > .alertas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 12px 16px; }
+.alertas > span { flex: 1 1 200px; padding-top: 6px; }
+.alertas b { font-weight: 400; }
+.alertas span small { display: block; }
+.alertas > div { display: grid; gap: 6px; flex: 0 1 220px; align-content: start; }
+.alertas > div > div { display: flex; gap: 4px; }
+.alertas div select { flex: 1; width: auto; min-width: 0; }
+.alertas button { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 9px; border: 0; border-radius: 4px; background: none; }
+.alertas button:hover { background: #eeeff1; }
+.ajuste > * + label { border-top: 1px solid var(--linha); }
 .ajuste > label b { font-weight: 400; }
 .ajuste > label small { display: block; }
 .ajuste select { width: 110px; min-height: 36px; padding: 0 10px; border: 1px solid #d5d6da; border-radius: 5px; background: #fbfbfc; color: inherit; font: inherit; }
@@ -486,7 +496,7 @@ div.item { flex-direction: row; align-items: center; gap: 5px; }
   .app { grid-template-columns: minmax(0, 1fr); }
   .lateral { display: block; }
   .folha-do-dia, .lugar-do-mini, .rolagem { display: none; }
-  .engrenagem, .ajuste label, .ajustes .volta { min-height: 44px; }
+  .engrenagem, .ajuste label, .ajustes .volta, .alertas button { min-height: 44px; }
   .ajustes { min-height: 0; }
 }
 @media (max-width: 860px) {

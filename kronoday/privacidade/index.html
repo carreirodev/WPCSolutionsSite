@@ -69,7 +69,7 @@
         <h2>1. Resumo</h2>
         <ul>
         <li>O KronoDay troca dados <strong>somente entre o seu computador e o Google</strong>. A WPC Solutions não tem servidor nesse caminho e não recebe seus dados.</li>
-        <li>O aplicativo lê suas agendas e seus eventos. Ele só cria, altera ou exclui um evento, ou responde a um convite, <strong>depois de um clique seu</strong>.</li>
+        <li>O aplicativo lê suas agendas e seus eventos. Ele só cria, altera ou exclui um evento, responde a um convite ou muda um alerta <strong>depois de um clique seu</strong>.</li>
         <li>O aplicativo não tem anúncios, estatísticas de uso nem telemetria. Seus dados não são vendidos nem compartilhados.</li>
         <li>O que o aplicativo guarda fica só no seu computador. O acesso às contas, os eventos guardados e as suas tarefas são criptografados pelo Windows. O arquivo de tarefas que você exporta não é.</li>
         <li>Você pode retirar o acesso a qualquer momento, no aplicativo ou no Google. Para apagar também os eventos guardados, desconecte a conta no aplicativo.</li>
@@ -78,12 +78,14 @@
 
         <h2>2. Dados do Google que o aplicativo acessa</h2>
         <p>Você entra na conta pelo seu navegador, na página do próprio Google. O KronoDay <strong>não vê a sua senha</strong>. Depois da sua autorização, ele acessa:</p>
-        <h3>Lista de agendas (<code>calendar.calendarlist.readonly</code>)</h3>
+        <h3>Lista de agendas (<code>calendar.calendarlist</code>)</h3>
         <ul>
         <li>nome, cor e identificador de cada agenda;</li>
         <li>seu nível de permissão nela e se ela está oculta ou selecionada no Google Agenda;</li>
+        <li>os alertas padrão de cada agenda;</li>
         <li>o e-mail da conta, que o Google usa como identificador da agenda principal.</li>
         </ul>
+        <p>Na tela do Google, essa permissão aparece como <strong>ver, adicionar e remover agendas</strong>. O KronoDay não adiciona nem remove nenhuma: ele lê a lista e, quando você muda os alertas padrão nas configurações, grava os novos nas agendas que são suas. É a menor permissão do Google que deixa fazer isso. Uma conta conectada antes dessa mudança continua só com a permissão de ver a lista (<code>calendar.calendarlist.readonly</code>) até você reconectá-la.</p>
         <h3>Eventos (<code>calendar.events</code>)</h3>
         <p>Para montar a agenda e fazer buscas, o KronoDay pede ao Google só estes dados de cada evento:</p>
         <ul>
@@ -91,7 +93,8 @@
         <li>se é você quem organiza o evento e se pode alterá-lo;</li>
         <li>o link do evento no Google Agenda e os endereços para entrar na reunião, por vídeo ou telefone;</li>
         <li>as notas do evento, só para procurar o link da reunião, que o Zoom e o Teams costumam pôr ali, e, nas agendas de feriados do Google, para saber se o dia é de folga;</li>
-        <li>a resposta de cada convidado e se ele é uma sala, sem nome nem e-mail, só para saber a sua resposta e contar quem o Google vai avisar.</li>
+        <li>a resposta de cada convidado e se ele é uma sala, sem nome nem e-mail, só para saber a sua resposta e contar quem o Google vai avisar;</li>
+        <li>os alertas que você pôs no evento, ou se ele segue os alertas padrão da agenda.</li>
         </ul>
         <p>Os nomes, os e-mails e os comentários dos convidados, o nome e o e-mail de quem organiza, os anexos, o PIN e a senha da reunião só chegam ao aplicativo quando você abre, cria ou altera um evento ou responde a um convite. A exceção é o que já estiver escrito no título, no local, nas notas ou no próprio link da reunião.</p>
         <p>Quando você abre um evento, o KronoDay busca e mostra os detalhes dele:</p>
@@ -106,10 +109,11 @@
         </ul>
         <p>Na edição, as notas e os convidados aparecem para você alterar.</p>
         <p>Links e anexos só abrem quando você clica. Imagens e outros conteúdos externos que estejam nas notas não são carregados.</p>
-        <p>A permissão <code>calendar.events</code> inclui <strong>ver e alterar</strong> eventos, e é isso que a tela do Google mostra quando você autoriza. O KronoDay só muda sua agenda depois que você clica em <strong>Criar</strong>, em <strong>Salvar</strong>, em <strong>Excluir</strong> ou na resposta a um convite. Nada muda sozinho.</p>
+        <p>A permissão <code>calendar.events</code> inclui <strong>ver e alterar</strong> eventos, e é isso que a tela do Google mostra quando você autoriza. O KronoDay só muda sua agenda depois que você clica em <strong>Criar</strong>, em <strong>Salvar</strong>, em <strong>Excluir</strong> ou na resposta a um convite, ou quando você muda os alertas padrão nas configurações. Nada muda sozinho.</p>
         <p>Cada mudança vai direto para o Google e aparece para quem tem acesso ao evento. Se ele tem convidados, o Google envia a eles os e-mails de convite, mudança ou cancelamento. O KronoDay avisa antes de você salvar e, antes de excluir, diz quantos convidados vão receber o cancelamento. Quando você responde a um convite, a resposta vai para quem organiza.</p>
+        <p>Os alertas são diferentes: eles são só seus. Quem mais participa do evento não os vê nem recebe e-mail quando você os muda. Como ficam no Google, <strong>valem também no Google Agenda do celular e da web</strong>. Cada evento aceita até cinco. Os alertas padrão são gravados assim que você os muda, em todas as agendas que são suas, nas contas conectadas. Se faltar internet ou permissão, o aplicativo tenta de novo enquanto as configurações estiverem abertas. Os alertas por e-mail que você já tiver no Google continuam como estão.</p>
         <p>Se a tela diz que um evento reúne convites iguais, a resposta e a exclusão valem para todos eles.</p>
-        <p>Antes de mostrar os detalhes de um evento ou de fazer a primeira mudança, o KronoDay exibe um aviso com o link para esta política e pede o seu acordo. Se já houver uma conta conectada, o aviso aparece ao abrir o aplicativo, até você concordar. Sem o acordo, você continua vendo os eventos na agenda, mas o aplicativo não mostra esses detalhes, não guarda eventos no computador, não avisa dos eventos, não cria, altera nem exclui eventos e não responde convites.</p>
+        <p>Antes de mostrar os detalhes de um evento ou de fazer a primeira mudança, o KronoDay exibe um aviso com o link para esta política e pede o seu acordo. Se já houver uma conta conectada, o aviso aparece ao abrir o aplicativo, até você concordar. Sem o acordo, você continua vendo os eventos na agenda, mas o aplicativo não mostra esses detalhes, não guarda eventos no computador, não avisa dos eventos, não cria, altera nem exclui eventos, não muda alertas e não responde convites.</p>
         <hr />
 
         <h2>3. Como esses dados são usados</h2>
@@ -123,10 +127,13 @@
         <li>buscar: o texto digitado vai para o Google, que procura em todas as agendas das contas conectadas, mesmo nas que você escondeu. O aplicativo procura nas suas tarefas sem sair do computador, mas o texto da busca vai para o Google do mesmo jeito se houver uma conta conectada. Sem internet, ele procura só no título e no local dos eventos que já carregou, sem sair do computador;</li>
         <li>abrir a reunião, o evento, um anexo ou um link das notas ou do local, quando você clica;</li>
         <li>copiar o link da reunião ou os e-mails dos convidados, quando você clica no botão de copiar;</li>
-        <li>avisar antes dos compromissos, com uma notificação do Windows.</li>
+        <li>avisar dos compromissos nos horários dos seus alertas do Google, com uma notificação do Windows;</li>
+        <li>gravar no Google os alertas que você escolher, para um evento ou como padrão das suas agendas.</li>
         </ul>
-        <p>A notificação mostra o título, a hora e o local do evento e um botão para entrar na reunião. O link da reunião não vai nela, a não ser que alguém o tenha escrito no título ou no local. Ela fica na central de notificações até o evento acabar, você a dispensar, desconectar a conta, sair do aplicativo ou reiniciar o computador. Também pode aparecer na tela de bloqueio, conforme a configuração do Windows.</p>
-        <p>Só avisam as agendas visíveis e os convites que você não recusou. Eventos de um dia inteiro ou mais não avisam. As tarefas com hora avisam na hora marcada, com o título e a hora, e essa notificação fica até o fim do dia. Você pode desligar todos os avisos nas configurações do aplicativo.</p>
+        <p>A notificação mostra o título, a hora, o local e, se não for hoje, a data do evento e um botão para entrar na reunião. O link da reunião não vai nela, a não ser que alguém o tenha escrito no título ou no local. Ela fica na central de notificações até o evento acabar, você a dispensar, desconectar a conta, sair do aplicativo ou reiniciar o computador. Também pode aparecer na tela de bloqueio, conforme a configuração do Windows.</p>
+        <p>Só avisam as agendas visíveis e os convites que você não recusou. Um evento de dia inteiro só avisa se tiver um alerta próprio, porque o Google não informa aos aplicativos o padrão desses eventos. Se um alerta vencer com o KronoDay fechado, ele aparece quando o aplicativo abrir, a não ser que o compromisso já tenha passado. Os alertas por e-mail são enviados pelo Google e não viram notificação.</p>
+        <p>As tarefas com hora avisam na hora marcada, com o título e a hora, e essa notificação fica até o fim do dia. Esse aviso não vai para o Google.</p>
+        <p>Para desligar todos os avisos só neste computador, desligue as notificações do KronoDay nas configurações do Windows. Tirar os alertas padrão no aplicativo vale também no celular e não muda os eventos com alerta próprio.</p>
         <p>Os dados não são usados para publicidade, para criar perfis nem para treinar modelos de inteligência artificial.</p>
         <hr />
 
@@ -138,8 +145,8 @@
         </ul>
         <p>Nessa pasta ficam estes arquivos:</p>
         <ul>
-        <li><strong><code>contas.dat</code></strong>: o e-mail das contas conectadas, a autorização de acesso que o Google emite para cada uma, a identificação do aplicativo no Google com que cada uma entrou, qual é a conta principal, quais agendas ficam visíveis, se as tarefas aparecem, a última visão usada, em qual agenda criar os eventos novos, em qual você criou o último, a antecedência dos avisos, quantos próximos compromissos o aplicativo mostra, o tamanho que você deu à janela compacta, o atalho de teclado escolhido, se você já foi avisado de que o aplicativo continua ao lado do relógio e se você concordou com o aviso sobre o uso dos dados. O arquivo é criptografado pelo Windows e só abre com o seu usuário.</li>
-        <li><strong><code>eventos.dat</code></strong>: as agendas e os eventos que o aplicativo já carregou, para a agenda abrir sem internet. De cada agenda, ele guarda a conta, o identificador, o nome, a cor, a sua permissão e quando ela foi lida. De cada evento, o título, o início, o fim, o local, a sua resposta, quantos são os convidados, se você pode alterá-lo, se é um feriado de folga, os identificadores e os links do evento e da reunião. <strong>O link da reunião pode trazer a senha dela</strong>, como acontece no Zoom, e o local também, se alguém a escreveu ali. O arquivo é criptografado pelo Windows e só abre com o seu usuário.</li>
+        <li><strong><code>contas.dat</code></strong>: o e-mail das contas conectadas, a autorização de acesso que o Google emite para cada uma, a identificação do aplicativo no Google com que cada uma entrou, se ela já deu a permissão de mudar os alertas padrão, qual é a conta principal, quais agendas ficam visíveis, se as tarefas aparecem, a última visão usada, em qual agenda criar os eventos novos, em qual você criou o último, a hora do último alerta mostrado, quantos próximos compromissos o aplicativo mostra, o tamanho que você deu à janela compacta, o atalho de teclado escolhido, se você já foi avisado de que o aplicativo continua ao lado do relógio e se você concordou com o aviso sobre o uso dos dados. O arquivo é criptografado pelo Windows e só abre com o seu usuário.</li>
+        <li><strong><code>eventos.dat</code></strong>: as agendas e os eventos que o aplicativo já carregou, para a agenda abrir sem internet. De cada agenda, ele guarda a conta, o identificador, o nome, a cor, a sua permissão, se ela é sua, os alertas padrão e quando ela foi lida. De cada evento, o título, o início, o fim, o local, a sua resposta, quantos são os convidados, se você pode alterá-lo, se é um feriado de folga, os seus alertas, os identificadores e os links do evento e da reunião. <strong>O link da reunião pode trazer a senha dela</strong>, como acontece no Zoom, e o local também, se alguém a escreveu ali. O arquivo é criptografado pelo Windows e só abre com o seu usuário.</li>
         <li><strong><code>tarefas.dat</code></strong>: as tarefas que você cria, com título, dia, hora (se você colocar), notas e o dia em que foram concluídas. O arquivo é criptografado pelo Windows e só abre com o seu usuário.</li>
         <li><strong><code>erro.log</code></strong>: detalhes técnicos da última falha inesperada do aplicativo. Não é criptografado e não é enviado a ninguém.</li>
         </ul>

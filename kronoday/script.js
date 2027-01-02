@@ -128,7 +128,7 @@ function criar(tag, classe, texto) {
   const estreita = matchMedia("(max-width: 620px)");
   const abertaEm = new Date();
   let visao = "Semana", data = hoje(), semRede = false;
-  let escolhido = null, mesDoMini = hoje(), quantos = 5, ajustando = false;
+  let escolhido = null, mesDoMini = hoje(), quantos = 5, ajustando = false, alertas = [10];
 
   const agendas = contas.flatMap((c) => c.agendas.map((a) => ({ ...a, conta: c })));
   const agenda = (id) => agendas.find((a) => a.id === id);
@@ -309,6 +309,39 @@ function criar(tag, classe, texto) {
     return caixa;
   }
 
+  // ---------- os alertas padrão, em minutos antes do começo ----------
+  const ALERTAS = [0, 5, 10, 15, 30, 60, 120, 1440, 2880, 10080], MAXIMO = 5;
+  function antes(m) {
+    const [n, um, varios] = m % 10080 === 0 ? [m / 10080, "semana", "semanas"] : m % 1440 === 0 ? [m / 1440, "dia", "dias"] : m % 60 === 0 ? [m / 60, "hora", "horas"] : [m, "minuto", "minutos"];
+    return m === 0 ? "Na hora" : `${n} ${n === 1 ? um : varios} antes`;
+  }
+  const porExtenso = () => (alertas.length ? `Alertas: ${[...alertas].sort((a, b) => a - b).map(antes).join(", ")}` : "Sem alertas");
+  function montarAlertas(lugar, focar) {
+    const mudar = (novos, onde) => {
+      alertas = novos;
+      fechar();
+      montarAlertas(lugar, onde);
+    };
+    const linhas = alertas.map((m, i) => {
+      const l = criar("div"), lista = criar("select");
+      lista.setAttribute("aria-label", `Alerta ${i + 1}`);
+      for (const o of ALERTAS) {
+        const opcao = new Option(antes(o), o, false, o === m);
+        opcao.disabled = o !== m && alertas.includes(o);
+        lista.append(opcao);
+      }
+      lista.addEventListener("change", () => mudar(alertas.map((x) => (x === m ? Number(lista.value) : x)), `[aria-label="Alerta ${i + 1}"]`));
+      const tirar = botao("tirar", () => mudar(alertas.filter((x) => x !== m), ".somar"), icone("M5 5l10 10M15 5l-10 10"));
+      tirar.setAttribute("aria-label", `Remover o alerta: ${antes(m)}`);
+      l.append(lista, tirar);
+      return l;
+    });
+    const nota = alertas.length === 0 ? "Só avisam os compromissos com alerta próprio." : alertas.length >= MAXIMO ? `${MAXIMO} é o máximo que o Google aceita.` : "";
+    const mais = alertas.length < MAXIMO && botao("somar", () => mudar([...alertas, [10, 30, 60, 1440, 5, 0].find((m) => !alertas.includes(m))], `[aria-label="Alerta ${alertas.length + 1}"]`), icone("M10 4v12M4 10h12"), "Adicionar alerta");
+    lugar.replaceChildren(...[...linhas, mais, nota && criar("small", "", nota)].filter(Boolean));
+    if (focar) lugar.querySelector(focar)?.focus();
+  }
+
   let ficha = null, origem = null;
   function fechar() {
     ficha?.remove();
@@ -320,7 +353,7 @@ function criar(tag, classe, texto) {
     if (repetido) return;
     const a = agenda(e.agenda);
     const linhas = e.feriado ? [e.detalhe] : e.tarefa ? [situacao(e.tarefa), "Fica só neste computador, sem conta."]
-      : [e.local, a.nome === "Agenda principal" ? a.conta.email : `${a.nome} (${a.conta.email})`, respostas[e.resposta], e.video && "No app, aqui fica o botão Entrar na reunião."];
+      : [e.local, a.nome === "Agenda principal" ? a.conta.email : `${a.nome} (${a.conta.email})`, respostas[e.resposta], e.hora !== null && e.resposta !== "recusado" && new Date(e.inicio).setMinutes((e.hora + e.dura) * 60) > Date.now() && porExtenso(), e.video && "No app, aqui fica o botão Entrar na reunião."];
     ficha = criar("div", "ficha");
     ficha.setAttribute("role", "status");
     ficha.append(criar("strong", "", e.titulo), ...[quando(e), ...linhas].filter(Boolean).map((t) => criar("div", "", t)));
@@ -591,13 +624,17 @@ function criar(tag, classe, texto) {
       quantos = Number(numero.value);
       desenhar();
     });
+    const dosAlertas = criar("div", "alertas"), textos = criar("span"), lugar = criar("div");
+    textos.append(criar("b", "", "Alertas"), criar("small", "", "Ficam no Google e valem também no celular. Mudam só nas suas agendas."));
+    dosAlertas.append(textos, lugar);
+    montarAlertas(lugar);
     const topo = criar("div", "cabeca");
     sair.setAttribute("aria-label", "Voltar para a agenda");
     topo.append(sair, criar("h3", "", "Configurações"));
     ajustes.append(
       topo,
       criar("h4", "", "Contas e agendas"), ...contas.filter((c) => c.email).map(daConta),
-      criar("h4", "", "Compromissos"), cartao(linha("Próximos compromissos", "Quantos aparecem na lateral e na janela compacta.", numero)),
+      criar("h4", "", "Compromissos"), cartao(dosAlertas, linha("Próximos compromissos", "Quantos aparecem na lateral e na janela compacta.", numero)),
       criar("h4", "", "Tarefas e feriados"), cartao(linha("Mostrar tarefas", "Elas ficam só neste computador.", chave("tarefas")), linha("Feriados nacionais", "A lista do Brasil.", chave("feriados"))),
     );
   }
