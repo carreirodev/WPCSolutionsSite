@@ -70,7 +70,7 @@ function criar(tag, classe, texto) {
 // ---------- o app de exemplo: as mesmas regras do KronoDay, com contas fictícias ----------
 {
   const DE = 8, ATE = 22; // horas visíveis
-  const VISOES = ["Dia", "Semana", "Mês", "Ano", "Agenda"];
+  const VISOES = ["Dia", "Semana", "Mês", "Ano", "Agenda"], LETRAS = { Dia: "D", Semana: "W", Mês: "M", Ano: "Y", Agenda: "A" };
   const contas = [
     {
       email: "voce@empresa.com.br", principal: true,
@@ -701,7 +701,19 @@ function criar(tag, classe, texto) {
     porId("lateral").append(folhaDoDia, lugarDoMini, rolagem, pe);
     montarAjustes();
   }
-  for (const v of VISOES) porId("visoes").append(botao("", () => ir(data, v), v));
+  for (const v of VISOES) {
+    const b = botao("", () => ir(data, v), v);
+    b.title = `${v} (${LETRAS[v]})`;
+    porId("visoes").append(b);
+  }
+  // como no app, uma letra sozinha troca de visão, menos nas configurações, onde as listas procuram pela letra
+  porId("janela").tabIndex = -1;
+  porId("janela").addEventListener("keydown", (e) => {
+    const i = VISOES.findIndex((v) => LETRAS[v] === e.key.toUpperCase());
+    if (i < 0 || ajustando || e.ctrlKey || e.altKey || e.metaKey) return;
+    ir(data, VISOES[i]);
+    porId("visoes").children[i].focus({ preventScroll: true });
+  });
   document.querySelectorAll("[data-ir]").forEach((b) =>
     b.addEventListener("click", () => (b.dataset.ir === "0" ? ir(hoje()) : andar(Number(b.dataset.ir)))),
   );
